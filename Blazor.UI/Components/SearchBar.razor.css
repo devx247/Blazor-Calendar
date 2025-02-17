@@ -1,0 +1,51 @@
+﻿.searchbar-row {
+    border: 1px solid #e4e4e4;
+    border-radius: 5px;
+    height: 60px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+
+.searchbar-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    font-size: 14px;
+}
+
+.searchbar-submit-btn {
+    background-color: #00A799;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    height: auto;
+    width: auto;
+    font-size: 14px;
+    font-weight: 700;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+
+.searchbar-submit-icon {
+    width: 21px;
+    height: 21px;
+}
+
+@media (max-width: 575.99px) {
+    .searchbar-xs-icon {
+        display: none;
+    }
+
+    .searchbar-xs-submit-btn {
+        display: none;
+    }
+}
+
+@media (min-width: 576px) {
+    .searchbar-sm-submit-icon {
+        display: none;
+    }
+}

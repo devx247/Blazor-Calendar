@@ -1,0 +1,13 @@
+@Blazor.Api_HostAddress = https://localhost:7230
+
+// List all
+GET {{Blazor.Api_HostAddress}}/api/calendarentry
+Accept: application/json
+X-API-KEY: 6CBxzdYcEgNDrRhMbDpkBF7e4d4Kib46dwL9ZE5egiL0iL5Y3dzREUBSUYVUwUkN
+
+###
+
+
+GET {{Blazor.Api_HostAddress}}/api/calendarentry
+
+###

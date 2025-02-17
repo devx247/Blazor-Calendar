@@ -1,0 +1,62 @@
+﻿
+@using System.Globalization
+@using BlazorDateRangePicker
+
+<div class="row">
+	<div class="col-12 g-0">
+
+		<DateRangePicker @ref="_picker"
+		                 @bind-StartDate="StartDate"
+		                 @bind-EndDate="EndDate"
+		                 OnRangeSelect="OnRangeSelect"
+		                 Culture="@(CultureInfo.GetCultureInfo("de-AT"))">
+			<PickerTemplate>
+				<div id="@context.Id" @onclick="context.Toggle" class="daterange-bar">
+					<i class="bi bi-calendar"></i>&nbsp;
+					<span>
+						@if (context.TStartDate == null && context.TEndDate == null)
+						{
+							<span>Auswahl Zeitraum ...</span>
+						}
+						else if (context is { TStartDate: not null, TEndDate: null })
+						{
+							if (context.HoverDate > context.TStartDate)
+							{
+								@($"{context.TStartDate.Value.ToString(context.DateFormat)} - {context.HoverDate.Value.ToString(context.DateFormat)}")
+							}
+							else
+							{
+								<span>@context.TStartDate.Value.ToString("dd.MM.yyyy")</span>
+							}
+						}
+						else
+						{
+							<span>
+								@context.FormattedRange
+							</span>
+						}
+					</span>
+					<i class="bi bi-chevron-down bi-align-end"></i>
+				</div>
+			</PickerTemplate>
+			<ButtonsTemplate>
+				<button class="cancelBtn btn btn-sm btn-default"
+				        @onclick="@context.ClickCancel" type="button">
+					Abbrechen
+				</button>
+
+				<button class="cancelBtn btn btn-sm btn-success"
+				        @onclick="@(e => TodayClick(context))" type="button">
+					Heute
+				</button>
+				
+				<button class="applyBtn btn btn-sm btn-primary" @onclick="@context.ClickApply"
+				        disabled="@(context.TStartDate == null || context.TEndDate == null)"
+						type="button">
+					Anwenden
+				</button>
+			</ButtonsTemplate>
+		</DateRangePicker>
+
+	</div>
+</div>

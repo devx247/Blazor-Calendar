@@ -1,0 +1,23 @@
+﻿
+<div class="row mb-4 searchbar-row">
+
+	<div class="col-auto d-flex align-items-center">
+		<img src="search-16.png" class="searchbar-xs-icon"/>
+	</div>
+	<div class="col g-0">
+		<input type="text"
+		       placeholder="Search calendar entry"
+		       @bind="SearchTerm" @bind:event="oninput" @onkeydown="@OnKeyDown"
+		       class="searchbar-input"/>
+	</div>
+
+	<div class="col-auto d-flex align-items-center justify-content-end">
+		<button @onclick="OnSearchClick"
+		        class="searchbar-submit-btn searchbar-xs-submit-btn">
+			Search calendar entry
+		</button>
+		<img @onclick="OnSearchClick"
+		     src="search-21.png"
+		     class="searchbar-sm-submit-icon searchbar-submit-icon"/>
+	</div>
+</div>

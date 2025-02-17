@@ -1,0 +1,128 @@
+﻿.card-weekday-name {
+    background-color: #00A799;
+    color: #FFFFFF;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1/1;
+}
+
+.card-weekday-day {
+    background-color: #f3f5f6;
+    color: #00A799;
+    height: 85%;
+    font-size: 24px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
+
+.card-kurztext {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.card-bezeichnung-link {
+    color: #000000;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    cursor: default;
+    margin-left: 5px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.card-bezeichnung-link:hover {
+    border-bottom: 1px solid #00998c;
+    cursor: pointer;
+}
+
+.card-bez-none {
+    font-weight: 600;
+    border-left: 5px solid #778899;
+}
+
+.card-bez-green-blinking {
+    font-weight: 600;
+    border-left: 7px solid #00ff00;
+    animation: green-blinking 4s infinite;
+}
+
+@keyframes green-blinking {
+    0%, 50%, 100% { border-color: transparent; }
+
+    25%, 75% { border-color: #00ff00; }
+}
+
+.card-bez-green {
+    font-weight: 600;
+    border-left: 5px solid #00ff00;
+}
+
+.card-bez-orange {
+    font-weight: 600;
+    border-left: 5px solid #FFA500;
+}
+
+.card-bez-red {
+    font-weight: 600;
+    border-left: 5px solid #ff0000;
+}
+
+.card-adresse {
+    margin-top: 5px;
+    background-color: #f3f5f6;
+}
+
+.card-titelbild-img {
+    width: calc(100%);
+}
+
+@media (max-width: 575.99px) {
+    .height-xs-70 { height: 70%; }
+
+    .height-xs-30 { height: 30%; }
+
+    .card-xs-von-bis {
+        padding-top: 12px;
+        font-size: 12px;
+    }
+
+    .card-xs-bez {
+        margin-top: 5px;
+        font-size: 16px;
+    }
+
+    .card-xs-adresse {
+        padding-top: 5px;
+        font-size: 12px;
+    }
+
+    .card-xs-kurztext { display: none; }
+
+    .card-xs-titelbild { padding-top: 12px; }
+
+    .card-xs-weekday {
+        padding-top: 12px;
+        width: 12%;
+    }
+}
+
+@media (min-width: 576px) {
+    .card-sm-von-bis {
+        padding-top: 14px;
+        font-size: 14px;
+    }
+
+    .card-sm-adresse { font-size: 14px; }
+
+    .card-sm-bez { font-size: 24px; }
+
+    .card-sm-titelbild { padding-top: 14px; }
+
+    .card-sm-weekday {
+        padding-top: 14px;
+        width: 7%;
+    }
+}

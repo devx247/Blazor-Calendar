@@ -1,0 +1,11 @@
+﻿.listfooter-nav {
+    border-top: 1px solid #d5d5d5;
+}
+
+.listfooter-nav-prev:hover {
+    cursor: pointer;
+}
+
+.listfooter-nav-next:hover {
+    cursor: pointer;
+}

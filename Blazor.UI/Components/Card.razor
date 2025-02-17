@@ -1,0 +1,60 @@
+﻿@using System.Globalization
+
+@inherits Blazor.UI.Components.Base.MvvmComponentBase<Blazor.Application.ViewModels.CalendarEntry.CardViewModel>
+
+
+@if (ViewModel == null || ViewModel.IsBusy)
+{
+	<div class="row">
+		<div class="col-12">
+			<em>Lade OpeningEventsdaten ...</em>
+		</div>
+	</div>
+}
+else
+{
+	<div class="row mb-5">
+		<!-- Column 1  -->
+		<div class="col-1 col-sm-1 g-0 card-xs-weekday card-sm-weekday">
+			<div class="card-weekday-name">@Day</div>
+
+			<div class="card-weekday-day">@Date</div>
+		</div>
+
+		<div class="row col">
+
+			<div class="col-sm-6 order-last order-sm-first">
+
+				<!-- OpeningEvent From - To Header -->
+				<div class="card-xs-von-bis card-sm-von-bis">
+					@ViewModel.From?.ToString("dd. MMMMM", CultureInfo.CurrentUICulture) - @ViewModel.To?.ToString("dd. MMMM", CultureInfo.CurrentUICulture)
+				</div>
+
+				<!-- OpeningEvent Description und Link zu Detail View -->
+				<div class="card-xs-bez card-sm-bez card-bez-@OpenState mt-2">
+					<a class="card-bezeichnung-link" href="@DetailUrl">
+						@((MarkupString)ViewModel.Description)
+					</a>
+				</div>
+
+				<!-- OpeningEvent Adresse -->
+				<div class="card-xs-adresse card-sm-adresse card-adresse mt-2">
+					<b>@((MarkupString)ViewModel.Title)</b> @((MarkupString)ViewModel.Street), @((MarkupString)ViewModel.ZipCode)-@((MarkupString)ViewModel.Location), Austria
+				</div>
+
+				<!-- Rendered OpeningEvent Intro Text (Teaser) -->
+				<div class="card-xs-kurztext card-kurztext">
+					@if (!string.IsNullOrWhiteSpace(ViewModel.ShortDescription))
+					{
+						<p>@((MarkupString)ViewModel.ShortDescription)</p>
+					}
+				</div>
+			</div>
+
+			<a class="col-sm-6 order-first order-sm-last card-xs-titelbild card-sm-titelbild" href="@DetailUrl">
+				<img class="card-titelbild-img" src="@ViewModel.TitlePhoto" title="@((MarkupString)ViewModel.PhotoTitle)" alt="@((MarkupString)ViewModel.PhotoTitle)" />
+			</a>
+
+		</div>
+	</div>
+}

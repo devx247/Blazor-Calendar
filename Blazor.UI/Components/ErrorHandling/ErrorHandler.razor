@@ -1,0 +1,17 @@
+﻿
+@inject NavigationManager NavigationManager
+@inject ILogger<ErrorHandler> Logger
+
+<h3>Reload ...</h3>
+
+@code {
+	[Parameter]
+	public Exception? CurrentException { get; set; }
+
+	protected override void OnAfterRender(bool firstRender)
+	{
+		NavigationManager.NavigateTo(NavigationManager.BaseUri, forceLoad: true, replace: true);
+		Logger.LogInformation($"Redirected to {NavigationManager.BaseUri} after unhandled exception");
+	}
+
+}

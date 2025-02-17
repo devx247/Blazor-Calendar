@@ -1,0 +1,7 @@
+﻿.daterange-bar {
+    background: #fff;
+    cursor: pointer;
+    padding: .45rem 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

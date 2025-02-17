@@ -1,0 +1,41 @@
+﻿@page "/"
+@inherits Blazor.UI.Components.Base.MvvmComponentBase<Blazor.Application.ViewModels.CalendarEntry.ListViewModel>
+
+<PageTitle>Calendar Entries</PageTitle>
+
+<SearchBar @bind-SearchTerm="SearchTerm" @bind-SearchTerm:after="FilterDisplayedItems"/>
+<DateRangeBar OnDateRangeSelect="OnDateRangeSelected"/>
+
+@if (Busy)
+{
+    <div class="row">
+        <div class="col-12">
+            <em>Loading calendar entries...</em>
+        </div>
+    </div>
+}
+else
+{
+    if (_displayedCalendarEntries.Any())
+    {
+        @foreach (var cardViewModel in _displayedCalendarEntries)
+        {
+            <Card ViewModel="@cardViewModel" OnStateChanged="CardStateChanged" SelfRenderOnStateChanged="false"/>
+        }
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-12">
+                @if (_selectedDateRange != null)
+                {
+                    <em>No calendar entries in timespan @_selectedDateRange.Start.ToString("dd.MM.yyyy") bis @_selectedDateRange.End.ToString("dd.MM.yyyy") gefunden</em>
+                }
+                else
+                {
+                    <em>No calendar entries found</em>
+                }
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,9 @@
+﻿.list-h1 {
+    color: #008075;
+}
+
+@media (min-width: 576px) {
+    .list-sm-h1 {
+        font-size: 42px;
+    }
+}
