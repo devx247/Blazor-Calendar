@@ -1,0 +1,43 @@
+services:
+  blazor.ui:
+    image: ${DOCKER_REGISTRY-}blazorui
+    build:
+      context: .
+      dockerfile: Blazor.UI/Dockerfile
+    ports:
+      - "8080:8080"
+      - "8081:8081" 
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_URLS=http://+:8080;https://+:8081
+      - ConnectionStrings:DefaultConnection=Server=sqlserver;Database=BlazorCalendarDB;User Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False;
+
+  blazor.api:
+    image: ${DOCKER_REGISTRY-}blazorapi
+    build:
+      context: .
+      dockerfile: Blazor.Api/Dockerfile
+    ports:
+      - "5069:5069"
+      - "7230:7230"
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_URLS=http://+:5069;https://+:7230
+      - ConnectionStrings:DefaultConnection=Server=sqlserver;Database=BlazorCalendarDB;User Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sql-server-container
+    environment:
+        ACCEPT_EULA: "Y"
+        MSSQL_SA_PASSWORD: "yourStrong(!)Password"
+        MSSQL_PID: "Express"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+
+volumes:
+  sqlserverdata:

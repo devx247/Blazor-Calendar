@@ -11,9 +11,11 @@ CREATE DATABASE BlazorCalendarDB
 GO
 
 
+DROP LOGIN blazor_admin
+GO
 
-CREATE LOGIN blazor_admin WITH PASSWORD = 'my_blazor_calendar_$1'
-
+CREATE LOGIN blazor_admin WITH PASSWORD = 'My_StrongP@ssw0rd123'
+GO
 
 
 USE BlazorCalendarDB
