@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "Debug with Docker MSSQL-DB",
+    "Projects": [
+      {
+        "Path": "docker-compose.dcproj",
+        "Action": "StartWithoutDebugging",
+        "DebugTarget": "Docker Compose"
+      },
+      {
+        "Path": "Blazor.UI\\Blazor.UI.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "Blazor.Api\\Blazor.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]

@@ -16,7 +16,7 @@ using Serilog;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 
-async Task TestDbConnection()
+async Task CreateDatabaseWithUser()
 {
 	// Release: Docker Compose (currently)
 #if RELEASE
@@ -27,6 +27,11 @@ async Task TestDbConnection()
 #if DEBUG
 	var connectionString =
 		"Server=BRUNNER-I7-1470;Database=BlazorCalendarDB;User Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False";
+#endif
+
+#if DEBUG_DOCKER
+	var connectionString =
+		"Server=tcp:localhost,1433;Database=master;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=true;Encrypt=False";
 #endif
 
 	bool isServerUpandRunning = false;
@@ -102,7 +107,7 @@ Log.Information("Starting up!");
 
 try
 {
-	await TestDbConnection();
+	await CreateDatabaseWithUser();
 
 	var builder = WebApplication.CreateBuilder(args);
 

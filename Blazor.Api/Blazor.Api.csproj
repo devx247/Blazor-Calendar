@@ -8,6 +8,7 @@
 		<UserSecretsId>896bf8d6-9c19-456c-b781-9d173142cffc</UserSecretsId>
 		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
 		<DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
+		<Configurations>Debug;Release;Debug-Docker</Configurations>
 	</PropertyGroup>
 
 	<ItemGroup>
