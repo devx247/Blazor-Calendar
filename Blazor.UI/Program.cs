@@ -41,6 +41,7 @@ async Task CreateDatabaseWithUser()
 		await using var connection = new SqlConnection(connectionString);
 		try
 		{
+			Console.WriteLine($"SQL Server CNS: {connectionString}");
 			await connection.OpenAsync();
 			Console.WriteLine("SQL Server reachable - Connection successful!");
 

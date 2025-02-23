@@ -1,0 +1,61 @@
+blazorApi:
+  blazorApi:
+    env:
+      aspnetcoreEnvironment: Development
+      aspnetcoreUrls: http://+:5069
+      connectionstringsDefaultconnection: Server=sqlserver;Database=BlazorCalendarDB;User
+        Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
+    image:
+      repository: blazorapi
+      tag: latest
+    imagePullPolicy: Never
+  ports:
+  - name: http
+    port: 5069
+    protocol: TCP
+    targetPort: 5069
+  - name: https
+    port: 7230
+    protocol: TCP
+    targetPort: 7230
+  replicas: 2
+  type: LoadBalancer
+blazorUi:
+  blazorUi:
+    env:
+      aspnetcoreEnvironment: Development
+      aspnetcoreUrls: http://+:8080
+      connectionstringsDefaultconnection: Server=sqlserver;Database=BlazorCalendarDB;User
+        Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
+    image:
+      repository: blazorui
+      tag: latest
+    imagePullPolicy: Never
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  - name: https
+    port: 8081
+    protocol: TCP
+    targetPort: 8081
+  replicas: 2
+  type: LoadBalancer
+kubernetesClusterDomain: cluster.local
+mssql:
+  mssql:
+    env:
+      acceptEula: "Y"
+      mssqlPid: Express
+      saPassword: yourStrong(!)Password
+    image:
+      repository: mcr.microsoft.com/mssql/server
+      tag: 2019-latest
+  replicas: 1
+sqlserver:
+  ports:
+  - port: 1433
+    protocol: TCP
+    targetPort: 1433
+  type: LoadBalancer

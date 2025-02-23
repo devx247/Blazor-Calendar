@@ -1,0 +1,161 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-blazor-api
+  labels:
+    app: blazor-api
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.blazorApi.replicas }}
+  selector:
+    matchLabels:
+      app: blazor-api
+    {{- include "blazor-calendar.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        app: blazor-api
+      {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+      - env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreEnvironment }}
+        - name: ASPNETCORE_URLS
+          value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreUrls }}
+        - name: ConnectionStrings__DefaultConnection
+          value: {{ quote .Values.blazorApi.blazorApi.env.connectionstringsDefaultconnection
+            }}
+        - name: KUBERNETES_CLUSTER_DOMAIN
+          value: {{ quote .Values.kubernetesClusterDomain }}
+        image: {{ .Values.blazorApi.blazorApi.image.repository }}:{{ .Values.blazorApi.blazorApi.image.tag
+          | default .Chart.AppVersion }}
+        imagePullPolicy: {{ .Values.blazorApi.blazorApi.imagePullPolicy }}
+        name: blazor-api
+        ports:
+        - containerPort: 5069
+        - containerPort: 7230
+        resources: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-blazor-api
+  labels:
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.blazorApi.type }}
+  selector:
+    app: blazor-api
+    {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
+  ports:
+  {{- .Values.blazorApi.ports | toYaml | nindent 2 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-blazor-ui
+  labels:
+    app: blazor-ui
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.blazorUi.replicas }}
+  selector:
+    matchLabels:
+      app: blazor-ui
+    {{- include "blazor-calendar.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        app: blazor-ui
+      {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+      - env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreEnvironment }}
+        - name: ASPNETCORE_URLS
+          value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreUrls }}
+        - name: ConnectionStrings__DefaultConnection
+          value: {{ quote .Values.blazorUi.blazorUi.env.connectionstringsDefaultconnection
+            }}
+        - name: KUBERNETES_CLUSTER_DOMAIN
+          value: {{ quote .Values.kubernetesClusterDomain }}
+        image: {{ .Values.blazorUi.blazorUi.image.repository }}:{{ .Values.blazorUi.blazorUi.image.tag
+          | default .Chart.AppVersion }}
+        imagePullPolicy: {{ .Values.blazorUi.blazorUi.imagePullPolicy }}
+        name: blazor-ui
+        ports:
+        - containerPort: 8080
+        - containerPort: 8081
+        resources: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-blazor-ui
+  labels:
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.blazorUi.type }}
+  selector:
+    app: blazor-ui
+    {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
+  ports:
+  {{- .Values.blazorUi.ports | toYaml | nindent 2 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-mssql
+  labels:
+    app: mssql
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.mssql.replicas }}
+  selector:
+    matchLabels:
+      app: mssql
+    {{- include "blazor-calendar.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        app: mssql
+      {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+      - env:
+        - name: ACCEPT_EULA
+          value: {{ quote .Values.mssql.mssql.env.acceptEula }}
+        - name: SA_PASSWORD
+          value: {{ quote .Values.mssql.mssql.env.saPassword }}
+        - name: MSSQL_PID
+          value: {{ quote .Values.mssql.mssql.env.mssqlPid }}
+        - name: KUBERNETES_CLUSTER_DOMAIN
+          value: {{ quote .Values.kubernetesClusterDomain }}
+        image: {{ .Values.mssql.mssql.image.repository }}:{{ .Values.mssql.mssql.image.tag
+          | default .Chart.AppVersion }}
+        name: mssql
+        ports:
+        - containerPort: 1433
+        resources: {}
+        volumeMounts:
+        - mountPath: /var/opt/mssql
+          name: mssql-data
+      volumes:
+      - emptyDir: {}
+        name: mssql-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver
+  labels:
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.sqlserver.type }}
+  selector:
+    app: mssql
+    {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
+  ports:
+  {{- .Values.sqlserver.ports | toYaml | nindent 2 }}
