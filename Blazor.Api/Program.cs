@@ -11,147 +11,152 @@ using Serilog;
 
 
 Log.Logger = new LoggerConfiguration()
-	.WriteTo.Console()
-	.CreateBootstrapLogger();
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
 
 Log.Information("Starting up!");
 
 
 try
 {
-	var builder = WebApplication.CreateBuilder(args);
+    var builder = WebApplication.CreateBuilder(args);
 
 
-	builder.Services.AddDbContextFactory<BlazorCalendarDbContext>(options =>
-	{
-		{
+    builder.Services.AddDbContextFactory<BlazorCalendarDbContext>(options =>
+    {
+        {
+#if DEBUG || DEBUG_DOCKER
+            options
+                .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTrackingWithIdentityResolution)
 #if DEBUG
-			options
-				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTrackingWithIdentityResolution)
-				.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
-				.EnableSensitiveDataLogging();
+            .UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+#endif
+
+#if DEBUG_DOCKER
+                .UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionDockerSqlDatabase"))
+#endif
+                .EnableSensitiveDataLogging();
 #else
 			options
 				.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTrackingWithIdentityResolution)
 				.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 #endif
-		}
-	});
+        }
+    });
 
-	builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ApiListHandler).Assembly));
+    builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ApiListHandler).Assembly));
 
-	builder.Services.AddCors(options =>
-	{
-		options.AddPolicy("CorsPolicy",
-			corsPolicyBuilder => corsPolicyBuilder
-				.AllowAnyOrigin()
-				.AllowAnyHeader()
-				.WithMethods("GET")
-		);
-	});
-	builder.Services.AddControllers();
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("CorsPolicy",
+            corsPolicyBuilder => corsPolicyBuilder
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .WithMethods("GET")
+        );
+    });
+    builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-	builder.Services.AddEndpointsApiExplorer();
-	builder.Services.AddSwaggerGen(options =>
-	{
-		options.SwaggerDoc("v1", new OpenApiInfo
-		{
-			Version = "v1",
-			Title = "Calendar Api",
-			Description = "API",
-			Contact = new OpenApiContact
-			{
-				Name = "dev-zone.ai",
-				Url = new Uri("https://dev-zone.azurewebsites.net/")
-			}
-		});
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.SwaggerDoc("v1", new OpenApiInfo
+        {
+            Version = "v1",
+            Title = "Calendar Api",
+            Description = "API",
+            Contact = new OpenApiContact
+            {
+                Name = "dev-zone.ai",
+                Url = new Uri("https://dev-zone.azurewebsites.net/")
+            }
+        });
 
-		var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
-		options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
-		
-		options.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
-		{
-			Description = "ApiKey must appear in header",
-			Type = SecuritySchemeType.ApiKey,
-			Name = ApiConstants.ApiKeyHeaderName,
-			In = ParameterLocation.Header,
-			Scheme = "ApiKeyScheme"
-		});
-		
-		var key = new OpenApiSecurityScheme()
-		{
-			Reference = new OpenApiReference
-			{
-				Type = ReferenceType.SecurityScheme,
-				Id = "ApiKey"
-			},
-			In = ParameterLocation.Header
-		};
-		
-		var requirement = new OpenApiSecurityRequirement
-		{
-			{ key, new List<string>() }
-		};
+        var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
 
-		options.AddSecurityRequirement(requirement);
-	});
+        options.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
+        {
+            Description = "ApiKey must appear in header",
+            Type = SecuritySchemeType.ApiKey,
+            Name = ApiConstants.ApiKeyHeaderName,
+            In = ParameterLocation.Header,
+            Scheme = "ApiKeyScheme"
+        });
 
+        var key = new OpenApiSecurityScheme()
+        {
+            Reference = new OpenApiReference
+            {
+                Type = ReferenceType.SecurityScheme,
+                Id = "ApiKey"
+            },
+            In = ParameterLocation.Header
+        };
 
-	builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
-	builder.Services.AddAuthorization(options =>
-	{
-		options.DefaultPolicy = new AuthorizationPolicyBuilder()
-			.AddRequirements(new RolesAuthorizationRequirement([ApiConstants.NullRole]))
-			.Build();
-	});
-	
-	builder.Services.AddTransient<IApiKeyValidation, ApiKeyValidation>();
-	builder.Services.AddTransient<IAuthorizationHandler, ApiAuthorizationHandler>();
-	builder.Services.AddHttpContextAccessor();
+        var requirement = new OpenApiSecurityRequirement
+        {
+            { key, new List<string>() }
+        };
+
+        options.AddSecurityRequirement(requirement);
+    });
 
 
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+    builder.Services.AddAuthorization(options =>
+    {
+        options.DefaultPolicy = new AuthorizationPolicyBuilder()
+            .AddRequirements(new RolesAuthorizationRequirement([ApiConstants.NullRole]))
+            .Build();
+    });
 
-	builder.Logging.ClearProviders();
-	builder.Host.UseSerilog((context, services, configuration) =>
-	{
-		configuration
-			.ReadFrom.Configuration(context.Configuration)
-			.ReadFrom.Services(services)
-			.Enrich.FromLogContext()
-			.WriteTo.Console()
-			.WriteTo.Debug();
-	});
+    builder.Services.AddTransient<IApiKeyValidation, ApiKeyValidation>();
+    builder.Services.AddTransient<IAuthorizationHandler, ApiAuthorizationHandler>();
+    builder.Services.AddHttpContextAccessor();
 
-	var app = builder.Build();
+
+    builder.Logging.ClearProviders();
+    builder.Host.UseSerilog((context, services, configuration) =>
+    {
+        configuration
+            .ReadFrom.Configuration(context.Configuration)
+            .ReadFrom.Services(services)
+            .Enrich.FromLogContext()
+            .WriteTo.Console()
+            .WriteTo.Debug();
+    });
+
+    var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-	if (app.Environment.IsDevelopment())
-	{
-		app.UseDeveloperExceptionPage();
-	}
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
+    }
 
-	app.UseSwagger();
-	app.UseSwaggerUI();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 
-	app.UseHttpsRedirection();
+    app.UseHttpsRedirection();
 
-	// app.UseRateLimiter(); TODO : Add RateLimiter
-	app.UseCors("CorsPolicy");
+    // app.UseRateLimiter(); TODO : Add RateLimiter
+    app.UseCors("CorsPolicy");
 
-	app.UseAuthentication();
-	app.UseAuthorization();
+    app.UseAuthentication();
+    app.UseAuthorization();
 
-	app.MapControllers();
+    app.MapControllers();
 
-	app.Run();
+    app.Run();
 
-	Log.Information("Stopped cleanly");
+    Log.Information("Stopped cleanly");
 }
 catch (Exception ex)
 {
-	Log.Fatal(ex, "An unhandled exception occurred during bootstrapping");
+    Log.Fatal(ex, "An unhandled exception occurred during bootstrapping");
 }
 finally
 {
-	Log.CloseAndFlush();
+    Log.CloseAndFlush();
 }
