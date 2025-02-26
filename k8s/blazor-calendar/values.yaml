@@ -24,7 +24,7 @@ blazorUi:
   blazorUi:
     env:
       aspnetcoreEnvironment: Development
-      aspnetcoreUrls: http://+:8080
+      aspnetcoreUrls: http://+:8084
       connectionstringsDefaultconnection: Server=sqlserver;Database=BlazorCalendarDB;User
         Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
     image:
@@ -33,13 +33,13 @@ blazorUi:
     imagePullPolicy: Never
   ports:
   - name: http
-    port: 8080
+    port: 8084
     protocol: TCP
-    targetPort: 8080
+    targetPort: 8084
   - name: https
-    port: 8081
+    port: 8085
     protocol: TCP
-    targetPort: 8081
+    targetPort: 8085
   replicas: 2
   type: LoadBalancer
 kubernetesClusterDomain: cluster.local

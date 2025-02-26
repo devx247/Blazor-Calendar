@@ -86,8 +86,8 @@ spec:
         imagePullPolicy: {{ .Values.blazorUi.blazorUi.imagePullPolicy }}
         name: blazor-ui
         ports:
-        - containerPort: 8080
-        - containerPort: 8081
+        - containerPort: 8084
+        - containerPort: 8085
         resources: {}
 ---
 apiVersion: v1
