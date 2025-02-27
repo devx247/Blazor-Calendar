@@ -1,5 +1,35 @@
 services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: sql-server-container
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "yourStrong(!)Password"
+      MSSQL_PID: "Express"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
 
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-container
+    ports:
+      - "5672:5672" # RabbitMQ messaging port
+      - "15672:15672" # RabbitMQ Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: guest # Default username
+      RABBITMQ_DEFAULT_PASS: guest # Default password
+      RABBITMQ_NODENAME: my-rabbitmq-node
+
+volumes:
+  
+  sqlserverdata:
+  
+  
+  
+  #services:
+  
   # blazor.ui:
   #   image: ${DOCKER_REGISTRY-}blazorui
   #   build:
@@ -19,7 +49,7 @@ services:
   #     - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
   #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
   #     - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
-
+  
   # blazor.api:
   #   image: ${DOCKER_REGISTRY-}blazorapi
   #   build:
@@ -39,19 +69,3 @@ services:
   #     - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
   #     - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
   #     - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
- 
-
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2019-latest
-    container_name: sql-server-container
-    environment:
-        ACCEPT_EULA: "Y"
-        MSSQL_SA_PASSWORD: "yourStrong(!)Password"
-        MSSQL_PID: "Express"
-    ports:
-      - "1433:1433"
-    volumes:
-      - sqlserverdata:/var/opt/mssql
-
-volumes:
-  sqlserverdata:

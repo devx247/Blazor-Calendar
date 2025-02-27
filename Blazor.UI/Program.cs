@@ -8,7 +8,9 @@ using Blazor.Contracts.Services;
 using Blazor.Infrastructure.Data;
 using Blazor.Infrastructure.Data.Seeder;
 using Blazor.UI.Components;
+using Blazor.UI.Events;
 using Blazor.UI.State;
+using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -112,12 +114,32 @@ Log.Logger = new LoggerConfiguration()
 
 Log.Information("Starting up!");
 
+IBusControl? busControl;
 try
 {
     await CreateDatabaseWithUser();
 
     var builder = WebApplication.CreateBuilder(args);
 
+    builder.Services.AddMassTransit(busConfigurator =>
+    {
+        busConfigurator.SetKebabCaseEndpointNameFormatter();
+
+        busConfigurator.UsingRabbitMq((context, configurator) =>
+        {
+            configurator.Host("localhost", "/", h =>
+            {
+                h.Username("guest");
+                h.Password("guest");
+            });
+
+            configurator.ConfigureEndpoints(context);
+        });
+        
+        busConfigurator.AddConsumer<CatalogEntryGetConsumer>();
+
+    });
+    
 // Add services to the container.
     builder.Services.AddRazorComponents()
         .AddInteractiveServerComponents();
@@ -244,8 +266,8 @@ try
         return Results.Empty;
     });
 
-
     app.Run();
+
 
     Log.Information("Stopped cleanly");
 }

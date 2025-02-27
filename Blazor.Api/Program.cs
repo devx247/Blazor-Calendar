@@ -2,6 +2,7 @@ using System.Reflection;
 using Blazor.Api.Auth;
 using Blazor.Application.MediatR.Query.Api.CalendarEntry;
 using Blazor.Infrastructure.Data;
+using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
@@ -20,6 +21,26 @@ Log.Information("Starting up!");
 try
 {
     var builder = WebApplication.CreateBuilder(args);
+
+    #region Event Bus
+
+    builder.Services.AddMassTransit(busConfigurator =>
+    {
+        busConfigurator.SetKebabCaseEndpointNameFormatter();
+
+        busConfigurator.UsingRabbitMq((context, configurator) =>
+        {
+            configurator.Host("localhost", "/", h =>
+            {
+                h.Username("guest");
+                h.Password("guest");
+            });
+
+            configurator.ConfigureEndpoints(context);
+        });
+    });
+
+    #endregion
 
 
     builder.Services.AddDbContextFactory<BlazorCalendarDbContext>(options =>
