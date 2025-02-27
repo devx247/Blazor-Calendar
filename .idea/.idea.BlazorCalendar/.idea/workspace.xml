@@ -16,16 +16,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/DetailViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/ViewModels/Base/PropertyChangedEventArgsEx.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Base/MvvmComponentBase.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Base/StateChangedEventArgs.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Pages/Detail.razor" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Pages/Detail.razor.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Pages/Detail.razor.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Components/Pages/Detail.razor.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/DB/Queries/CalendarEntry_Location.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/indexLayout.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/indexLayout.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/appsettings.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/ViewModels/Base/BaseViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/ViewModels/Base/BaseViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Infrastructure/Data/Seeder/DbSeeder.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Data/Seeder/DbSeeder.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Components/Base/BaseComponent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Components/Base/BaseComponent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Components/Card.razor" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Components/Card.razor" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Components/Card.razor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Components/Card.razor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Components/Pages/List.razor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Components/Pages/List.razor.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/k8s/helm.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/BlazorCalendar.sln" beforeDir="false" afterPath="$PROJECT_DIR$/BlazorCalendar.sln" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,10 +54,26 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2b3cf01714fd98ff7f12316ce766442f76ff6a46a8ffb780ec8550953d47b94c/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/75d9d8574a178b835a0139565e255b650614623b8c4fe80c764a2e0aaccba4/ReferenceType.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e06ae1c2c188abb8b8a5b1f2fda73f4d9f2148ba7070b9bee3750fe214e4264/MarkupString.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Blazor.UI/Program.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -85,6 +111,11 @@
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "C#"
+    ]
   }
 }]]></component>
   <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
@@ -263,6 +294,7 @@
       <deployment type="docker-compose.yml">
         <settings>
           <option name="envFilePath" value="" />
+          <option name="removeVolumesOnComposeDown" value="true" />
           <option name="secondarySourceFiles">
             <list>
               <option value="docker-compose.override.yml" />
@@ -304,7 +336,9 @@
       <workItem from="1740305242536" duration="67000" />
       <workItem from="1740306586181" duration="4971000" />
       <workItem from="1740465305463" duration="1841000" />
-      <workItem from="1740554257521" duration="4185000" />
+      <workItem from="1740554257521" duration="5631000" />
+      <workItem from="1740559971162" duration="2329000" />
+      <workItem from="1740644746665" duration="10236000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -322,7 +356,23 @@
       <option name="project" value="LOCAL" />
       <updated>1740311594849</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="+ fixed k8s port for ui">
+      <option name="closed" value="true" />
+      <created>1740558547679</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1740558547679</updated>
+    </task>
+    <task id="LOCAL-00004" summary="+ fixed cns mismatch for docker compose debugging experience">
+      <option name="closed" value="true" />
+      <created>1740558609474</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1740558609474</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -334,6 +384,17 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="added Rider IDE Multi Project Debug Config" />
     <MESSAGE value="added helm chart" />
-    <option name="LAST_COMMIT_MESSAGE" value="added helm chart" />
+    <MESSAGE value="+ fixed k8s port for ui" />
+    <MESSAGE value="+ fixed cns mismatch for docker compose debugging experience" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ fixed cns mismatch for docker compose debugging experience" />
+  </component>
+  <component name="XDebuggerManager">
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="Type#Blazor.Application.ViewModels.CalendarEntry.CardViewModel" memberName="OpenState" />
+        <PinnedItemInfo parentTag="Type#Blazor.Application.ViewModels.CalendarEntry.CardViewModel" memberName="ReferenceDateTime" />
+        <PinnedItemInfo parentTag="Type#Blazor.Application.ViewModels.CalendarEntry.CardViewModel" memberName="CalendarEntryId" />
+      </pinned-members>
+    </pin-to-top-manager>
   </component>
 </project>

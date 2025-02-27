@@ -70,7 +70,7 @@ namespace Blazor.UI.Components.Pages
                 .ToArray();
 
 
-            ResortDisplayedItems();
+            //ResortDisplayedItems();
         }
 
         // ResortDisplayedItems can have race-conditions, because it gets called from Filter callback and OnStateChanged callback
@@ -223,7 +223,7 @@ namespace Blazor.UI.Components.Pages
                                   $"oldval:{stateChangedEventArgs.PropertyChangedEventArgs?.OldValue}, " +
                                   $"newval: {stateChangedEventArgs.PropertyChangedEventArgs?.NewValue}");
 
-            ResortDisplayedItems();
+            //ResortDisplayedItems();
         }
     }
 }

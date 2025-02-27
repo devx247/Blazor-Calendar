@@ -6,7 +6,7 @@ namespace Blazor.UI.Components;
 public partial class Card
 {
 	private string DetailUrl =>
-		$"/detail/{ViewModel?.CalendarEntryId}?langtext={HttpUtility.UrlEncode(ViewModel?.LongDescription)}";
+		$"/detail/{ViewModel?.CalendarEntryId}?{nameof(ViewModel.LongDescription)}={HttpUtility.UrlEncode(ViewModel?.LongDescription)}";
 
 	private string OpenState => ViewModel == null
 		? "none"
@@ -48,5 +48,10 @@ public partial class Card
 	{
 		if (ViewModel == null) return;
 		await ViewModel.DisposeAsync();
+	}
+
+	private void OnTestPropertyChange()
+	{
+		ViewModel?.TestPropertyChange();
 	}
 }

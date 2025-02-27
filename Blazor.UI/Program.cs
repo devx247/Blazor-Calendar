@@ -156,6 +156,7 @@ try
 
     builder.Services.AddTransient<ListViewModel>();
     builder.Services.AddTransient<CardViewModel>();
+    builder.Services.AddTransient<DetailViewModel>();
 
     builder.Services.AddScoped<StateContainer>(); // scoped in server == per signalr-circuit == per session
     builder.Logging.ClearProviders();

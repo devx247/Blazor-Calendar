@@ -7,7 +7,7 @@
 {
 	<div class="row">
 		<div class="col-12">
-			<em>Lade OpeningEventsdaten ...</em>
+			<em>Load OpeningEvents ...</em>
 		</div>
 	</div>
 }
@@ -49,6 +49,12 @@ else
 						<p>@((MarkupString)ViewModel.ShortDescription)</p>
 					}
 				</div>
+
+				<button class="btn btn-primary mt-3" @onclick="OnTestPropertyChange">
+					Change Open State
+				</button>
+
+
 			</div>
 
 			<a class="col-sm-6 order-first order-sm-last card-xs-titelbild card-sm-titelbild" href="@DetailUrl">

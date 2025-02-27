@@ -10,7 +10,7 @@ public abstract class BaseViewModel : INotifyPropertyChanged, IDisposable, IAsyn
 
 	protected virtual void OnPropertyChanged(string? propertyName, object? oldvalue, object? newValue)
 	{
-		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs2(propertyName, oldvalue, newValue));
+		PropertyChanged?.Invoke(this, new PropertyChangedEventArgsEx(propertyName, oldvalue, newValue));
 	}
 
 	protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
@@ -54,11 +54,4 @@ public abstract class BaseViewModel : INotifyPropertyChanged, IDisposable, IAsyn
 		DisposeCore(disposing: false);
 		GC.SuppressFinalize(this);
 	}
-}
-
-public class PropertyChangedEventArgs2(string? propertyName, object? oldValue, object? newValue)
-	: PropertyChangedEventArgs(propertyName)
-{
-	public object? OldValue { get; } = oldValue;
-	public object? NewValue { get; } = newValue;
 }
