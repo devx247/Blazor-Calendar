@@ -38,7 +38,7 @@ public sealed class CardViewModel : BaseViewModel
         // IoC needs some default .ctor 
     }
 
-    public CardViewModel(CalenderEntryDto calenderEntry,
+    public CardViewModel(CalendarEntryDto calendarEntry,
         IHtmlSanitizerAdapter? htmlSanitizer = null,
         IHolidayService? holidayService = null,
         ILogger<CardViewModel>? logger = null)
@@ -50,30 +50,30 @@ public sealed class CardViewModel : BaseViewModel
 
         holidayService.GetAustrianHolidays();
 
-        Title = calenderEntry.Title ?? string.Empty;
-        Description = calenderEntry.Description ?? string.Empty;
+        Title = calendarEntry.Title ?? string.Empty;
+        Description = calendarEntry.Description ?? string.Empty;
 
-        From = calenderEntry.From;
+        From = calendarEntry.From;
 
-        if (calenderEntry.To.HasValue)
+        if (calendarEntry.To.HasValue)
         {
-            var bis = calenderEntry.To.Value;
+            var bis = calendarEntry.To.Value;
             To = new DateTime(bis.Year, bis.Month, bis.Day, 23, 59, 59);
         }
 
 
-        Street = calenderEntry.Location.Street ?? string.Empty;
-        ZipCode = calenderEntry.Location.ZipCode ?? string.Empty;
-        Location = calenderEntry.Location.LocationName ?? string.Empty;
+        Street = calendarEntry.Location.Street ?? string.Empty;
+        ZipCode = calendarEntry.Location.ZipCode ?? string.Empty;
+        Location = calendarEntry.Location.LocationName ?? string.Empty;
 
-        CalendarEntryId = calenderEntry.Id;
-        _rawFoto = calenderEntry.Photo;
-        PhotoTitle = calenderEntry.PhotoTitle ?? string.Empty;
+        CalendarEntryId = calendarEntry.Id;
+        _rawFoto = calendarEntry.Photo;
+        PhotoTitle = calendarEntry.PhotoTitle ?? string.Empty;
 
-        ShortDescription = calenderEntry.ShortDescription ?? string.Empty;
+        ShortDescription = calendarEntry.ShortDescription ?? string.Empty;
 
 
-        LongDescription = calenderEntry.LongDescription ?? string.Empty;
+        LongDescription = calendarEntry.LongDescription ?? string.Empty;
 
         #region HTML Sanitize
 

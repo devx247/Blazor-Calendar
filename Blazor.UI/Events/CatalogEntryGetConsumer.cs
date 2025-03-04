@@ -9,7 +9,7 @@ public class CatalogEntryGetConsumer : IConsumer<CatalogEntryGetEvent>
     public Task Consume(ConsumeContext<CatalogEntryGetEvent> context)
     {
         var jsonMessage = JsonSerializer.Serialize(context.Message);
-        Console.WriteLine($"OrderCreatedConsumer: {jsonMessage}");
+        Console.WriteLine($"MessageBus - {nameof(CatalogEntryGetEvent)} received: {jsonMessage}");
         return Task.CompletedTask;
     }
 }

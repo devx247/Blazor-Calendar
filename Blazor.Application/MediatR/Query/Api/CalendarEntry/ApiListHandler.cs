@@ -1,7 +1,9 @@
 ﻿using Blazor.Application.MediatR.Query.Ui.List;
 using Blazor.Contracts.Dto;
-using Blazor.Contracts.MediatR.Query.Api.CalenderEntry;
+using Blazor.Contracts.Events;
+using Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 using Blazor.Infrastructure.Data;
+using MassTransit;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -10,20 +12,21 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 {
 	public sealed record ApiListHandler(
 		IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
-		ILogger<ListHandler> Logger)
-		: IRequestHandler<ApiListQuery, CalenderEntryDto[]>
+		ILogger<ListHandler> Logger,
+		IPublishEndpoint PublishEndpoint)
+		: IRequestHandler<ApiListQuery, CalendarEntryDto[]>
 	{
-		public Task<CalenderEntryDto[]> Handle(ApiListQuery request, CancellationToken cancellationToken)
+		public async Task<CalendarEntryDto[]> Handle(ApiListQuery request, CancellationToken cancellationToken)
 		{
-			CalenderEntryDto[] veranstaltungen = [];
+			CalendarEntryDto[] calendarEntryDtos = [];
 
 			try
 			{
-				using var dbContext = DbContextFactory.CreateDbContext();
+				await using var dbContext = await DbContextFactory.CreateDbContextAsync(cancellationToken);
 
-				veranstaltungen = dbContext
+				calendarEntryDtos = dbContext
 					.GetCalendarEntries()
-					.Select(v => new CalenderEntryDto
+					.Select(v => new CalendarEntryDto
 					{
 						Id = v.Id,
 						Title = v.Title,
@@ -40,13 +43,18 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 							Street = v.Location.Street,
 						}
 					}).ToArray();
+				
+				var catalogEntryIds = calendarEntryDtos.Select(v => v.Id).ToArray();
+				var catalogEntryGetEvent = new CatalogEntryGetEvent(catalogEntryIds);
+			
+				await PublishEndpoint.Publish(catalogEntryGetEvent, cancellationToken);
 			}
 			catch (Exception e)
 			{
 				Logger.LogError(e, $"Error disposing DbContext: {e.Message}");
 			}
 
-			return Task.FromResult(veranstaltungen);
+			return calendarEntryDtos;
 		}
 	}
 }

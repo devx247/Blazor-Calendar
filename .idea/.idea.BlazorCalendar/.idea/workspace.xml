@@ -15,19 +15,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added Detail View/ViewModel">
-      <change afterPath="$PROJECT_DIR$/Blazor.Api/Auth/OrderDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/Events/CatalogEntryGetEvent.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" afterDir="false" />
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Blazor.Api.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Blazor.Api.csproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Properties/launchSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Properties/launchSettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Blazor.UI.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Blazor.UI.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Properties/launchSettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Properties/launchSettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/Blazor.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/Blazor.Application.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/ApiListHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/ApiListHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Ui/List/ListHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Ui/List/ListHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Dto/CalenderEntryDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/Dto/CalendarEntryDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalenderEntry/ApiListQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/ApiListQuery.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Ui/List/ListQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Ui/List/ListQuery.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -93,30 +91,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.Blazor.Api: https.executor": "Debug",
-    ".NET Launch Settings Profile.Blazor.UI: https.executor": "Debug",
-    "Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.Blazor.Api: https.executor&quot;: &quot;Debug&quot;,
+    &quot;.NET Launch Settings Profile.Blazor.UI: https.executor&quot;: &quot;Debug&quot;,
+    &quot;Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "C#"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;C#&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
     <configuration name="Blazor.Api: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Blazor.Api/Blazor.Api.csproj" />
@@ -328,7 +326,10 @@
       <workItem from="1740465305463" duration="1841000" />
       <workItem from="1740554257521" duration="5631000" />
       <workItem from="1740559971162" duration="2329000" />
-      <workItem from="1740644746665" duration="19632000" />
+      <workItem from="1740644746665" duration="19889000" />
+      <workItem from="1740734655755" duration="837000" />
+      <workItem from="1740737762267" duration="2575000" />
+      <workItem from="1741077857342" duration="902000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -370,7 +371,15 @@
       <option name="project" value="LOCAL" />
       <updated>1740655703774</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="+ added masstransit rabbitmq">
+      <option name="closed" value="true" />
+      <created>1740665265925</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1740665265925</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -385,26 +394,10 @@
     <MESSAGE value="+ fixed k8s port for ui" />
     <MESSAGE value="+ fixed cns mismatch for docker compose debugging experience" />
     <MESSAGE value="+ added Detail View/ViewModel" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added Detail View/ViewModel" />
+    <MESSAGE value="+ added masstransit rabbitmq" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added masstransit rabbitmq" />
   </component>
   <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="DotNet Breakpoints">
-          <url>file://$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs</url>
-          <line>11</line>
-          <properties documentPath="C:\dev\Blazor-Calendar\Blazor.UI\Events\CatalogEntryGetConsumer.cs" containingFunctionPresentation="Method 'Consume'">
-            <startOffsets>
-              <option value="330" />
-            </startOffsets>
-            <endOffsets>
-              <option value="388" />
-            </endOffsets>
-          </properties>
-          <option name="timeStamp" value="52" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Blazor.Application.ViewModels.CalendarEntry.CardViewModel" memberName="OpenState" />

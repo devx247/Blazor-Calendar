@@ -10,11 +10,11 @@ namespace Blazor.Application.MediatR.Query.Ui.List
 	public sealed record ListHandler(
 		IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
 		ILogger<ListHandler> Logger)
-		: IRequestHandler<ListQuery, CalenderEntryDto[]>
+		: IRequestHandler<ListQuery, CalendarEntryDto[]>
 	{
-		public Task<CalenderEntryDto[]> Handle(ListQuery request, CancellationToken cancellationToken)
+		public Task<CalendarEntryDto[]> Handle(ListQuery request, CancellationToken cancellationToken)
 		{
-			CalenderEntryDto[] veranstaltungen = [];
+			CalendarEntryDto[] veranstaltungen = [];
 
 			try
 			{
@@ -22,7 +22,7 @@ namespace Blazor.Application.MediatR.Query.Ui.List
 
 				veranstaltungen = dbContext
 					.GetCalendarEntries()
-					.Select(v => new CalenderEntryDto
+					.Select(v => new CalendarEntryDto
 					{
 						Id = v.Id,
 						Title = v.Title,

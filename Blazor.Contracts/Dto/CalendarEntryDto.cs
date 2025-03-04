@@ -1,6 +1,6 @@
 ﻿namespace Blazor.Contracts.Dto
 {
-    public record CalenderEntryDto
+    public record CalendarEntryDto
     {
         public string? Title { get; set; }
         public string? Description { get; set; }
