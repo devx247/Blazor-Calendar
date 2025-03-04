@@ -16,16 +16,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Command/Api/CalendarEntry/CreateCalendarEntryHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/Events/CalendarEntryCreatedEvent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/Events/CalendarEntryGetAllEvent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Command/Api/CalendarEntry/CreateCalendarEntryCommand.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/GetCalendarEntryByIdQuery.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Migrations/20250304103232_MakeLocationIdNullable.Designer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Migrations/20250304103232_MakeLocationIdNullable.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Events/CalendarEntryCreatedConsumer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/Events/CalendarEntryGetAllConsumer.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/Blazor.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/Blazor.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/ApiListHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/ApiListHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Ui/List/ListHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Ui/List/ListHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/ViewModels/CalendarEntry/CardViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Dto/CalenderEntryDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/Dto/CalendarEntryDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalenderEntry/ApiListQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/ApiListQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Ui/List/ListQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Ui/List/ListQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/ApiListHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetAllCalendarEntriesHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Events/CatalogEntryGetEvent.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/ApiListQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/GetAllCalendarEntriesQuery.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Models/CalendarEntry.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/Models/CalendarEntry.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Infrastructure/Data/TypeConfigurations/CalendarEntryTypeConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Data/TypeConfigurations/CalendarEntryTypeConfiguration.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Infrastructure/Migrations/BlazorCalendarDbContextModelSnapshot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Migrations/BlazorCalendarDbContextModelSnapshot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Infrastructure/Partials/BlazorCalendarDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Infrastructure/Partials/BlazorCalendarDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Events/CatalogEntryGetConsumer.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,32 +56,17 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" root2="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2b3cf01714fd98ff7f12316ce766442f76ff6a46a8ffb780ec8550953d47b94c/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/75d9d8574a178b835a0139565e255b650614623b8c4fe80c764a2e0aaccba4/ReferenceType.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bd87fdcf179a12a446df5bbda89d9a3ebb113f3234816db2d611c6dbdc59729/ProducesResponseTypeAttribute.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e06ae1c2c188abb8b8a5b1f2fda73f4d9f2148ba7070b9bee3750fe214e4264/MarkupString.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/GetCalendarEntryByIdQuery.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Blazor.UI/Program.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -329,7 +326,8 @@
       <workItem from="1740644746665" duration="19889000" />
       <workItem from="1740734655755" duration="837000" />
       <workItem from="1740737762267" duration="2575000" />
-      <workItem from="1741077857342" duration="902000" />
+      <workItem from="1741077857342" duration="6204000" />
+      <workItem from="1741084099963" duration="1340000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -379,7 +377,15 @@
       <option name="project" value="LOCAL" />
       <updated>1740665265925</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="+ moved message publishing in mediator handler">
+      <option name="closed" value="true" />
+      <created>1741078867058</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1741078867058</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -395,9 +401,27 @@
     <MESSAGE value="+ fixed cns mismatch for docker compose debugging experience" />
     <MESSAGE value="+ added Detail View/ViewModel" />
     <MESSAGE value="+ added masstransit rabbitmq" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added masstransit rabbitmq" />
+    <MESSAGE value="+ moved message publishing in mediator handler" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ moved message publishing in mediator handler" />
   </component>
   <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Blazor.Application/MediatR/Command/Api/CalendarEntry/CreateCalendarEntryHandler.cs</url>
+          <line>41</line>
+          <properties documentPath="C:\dev\Blazor-Calendar\Blazor.Application\MediatR\Command\Api\CalendarEntry\CreateCalendarEntryHandler.cs" containingFunctionPresentation="Method 'Handle'">
+            <startOffsets>
+              <option value="1655" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1656" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="Type#Blazor.Application.ViewModels.CalendarEntry.CardViewModel" memberName="OpenState" />

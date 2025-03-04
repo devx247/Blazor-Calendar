@@ -16,7 +16,7 @@ public partial class CalendarEntry
 
 	public DateTime? To { get; set; }
 
-	public int LocationId { get; set; }
+	public int? LocationId { get; set; }
 
 	public bool? Deleted { get; set; }
 

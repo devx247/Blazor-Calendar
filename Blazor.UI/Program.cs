@@ -136,7 +136,8 @@ try
             configurator.ConfigureEndpoints(context);
         });
         
-        busConfigurator.AddConsumer<CatalogEntryGetConsumer>();
+        busConfigurator.AddConsumer<CalendarEntryGetAllConsumer>();
+        busConfigurator.AddConsumer<CalendarEntryCreatedConsumer>();
 
     });
     

@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 
-public sealed record ApiListQuery() : IRequest<CalendarEntryDto[]>;
+public sealed record GetAllCalendarEntriesQuery : IRequest<CalendarEntryDto[]>;

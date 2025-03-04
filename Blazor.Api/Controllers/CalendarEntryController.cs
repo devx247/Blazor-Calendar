@@ -1,5 +1,6 @@
 ﻿using Blazor.Contracts.Dto;
 using Blazor.Contracts.Events;
+using Blazor.Contracts.MediatR.Command.Api.CalendarEntry;
 using Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 using MassTransit;
 using MediatR;
@@ -37,7 +38,7 @@ namespace Blazor.Api.Controllers
 		[ProducesResponseType(StatusCodes.Status404NotFound)]
 		public async Task<IActionResult> GetAllCalendarEntries()
 		{
-			CalendarEntryDto[] result = await _mediator.Send(new ApiListQuery());
+			CalendarEntryDto[] result = await _mediator.Send(new GetAllCalendarEntriesQuery());
 
 			if (result.Length == 0)
 			{
@@ -45,6 +46,37 @@ namespace Blazor.Api.Controllers
 			}
 			
 			return Ok(result);
+		}
+		
+		/// <summary>
+		/// Get a calendar entry by id
+		/// </summary>
+		/// <param name="id"></param>
+		/// <returns></returns>
+		[HttpGet("{id:int}", Name = nameof(GetCalendarEntryById))]
+		[Produces("application/json")]
+		[ProducesResponseType(StatusCodes.Status200OK)]
+		[ProducesResponseType(StatusCodes.Status404NotFound)]
+		public async Task<IActionResult> GetCalendarEntryById(int id)
+		{
+			CalendarEntryDto? result = await _mediator.Send(new GetCalendarEntryByIdQuery(id));
+
+			if (result == null)
+			{
+				return NotFound("No calendar entry found");
+			}
+			
+			return Ok(result);
+		}
+		
+		[HttpPost]
+		public async Task<IActionResult> CreateCalendarEntry([FromBody] CalendarEntryDto? calendarEntryDto)
+		{
+			if (calendarEntryDto == null) return BadRequest($"Invalid calendar entry. Reason: {nameof(calendarEntryDto)} is null");
+
+			var calendarEntry = await _mediator.Send(new CreateCalendarEntryCommand(calendarEntryDto));
+
+			return CreatedAtRoute(nameof(GetCalendarEntryById), new { id = calendarEntry.Id }, calendarEntry);
 		}
 	}
 }

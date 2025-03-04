@@ -65,7 +65,7 @@ try
         }
     });
 
-    builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ApiListHandler).Assembly));
+    builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(GetAllCalendarEntriesHandler).Assembly));
 
     builder.Services.AddCors(options =>
     {

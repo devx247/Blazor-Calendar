@@ -10,13 +10,13 @@ using Microsoft.Extensions.Logging;
 
 namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 {
-	public sealed record ApiListHandler(
+	public sealed record GetAllCalendarEntriesHandler(
 		IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
-		ILogger<ListHandler> Logger,
-		IPublishEndpoint PublishEndpoint)
-		: IRequestHandler<ApiListQuery, CalendarEntryDto[]>
+		IPublishEndpoint PublishEndpoint,
+		ILogger<ListHandler> Logger)
+		: IRequestHandler<GetAllCalendarEntriesQuery, CalendarEntryDto[]>
 	{
-		public async Task<CalendarEntryDto[]> Handle(ApiListQuery request, CancellationToken cancellationToken)
+		public async Task<CalendarEntryDto[]> Handle(GetAllCalendarEntriesQuery request, CancellationToken cancellationToken)
 		{
 			CalendarEntryDto[] calendarEntryDtos = [];
 
@@ -33,7 +33,6 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 						Description = v.Description,
 						ShortDescription = v.ShortDescription,
 						LongDescription = v.LongDescription,
-						PhotoTitle = v.PhotoTitle,
 						From = v.From,
 						To = v.To,
 						Location = new LocationDto
@@ -45,9 +44,8 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 					}).ToArray();
 				
 				var catalogEntryIds = calendarEntryDtos.Select(v => v.Id).ToArray();
-				var catalogEntryGetEvent = new CatalogEntryGetEvent(catalogEntryIds);
-			
-				await PublishEndpoint.Publish(catalogEntryGetEvent, cancellationToken);
+	
+				await PublishEndpoint.Publish(new CalendarEntryGetAllEvent(catalogEntryIds), cancellationToken);
 			}
 			catch (Exception e)
 			{

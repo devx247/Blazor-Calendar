@@ -12,7 +12,7 @@ public class CalendarEntryTypeConfiguration : IEntityTypeConfiguration<CalendarE
 		builder.Property(e => e.ChangedAt);
 		builder.Property(e => e.PhotoTitle).IsUnicode(false);
 		builder.Property(e => e.ShortDescription).HasMaxLength(255);
-		builder.Property(e => e.LocationId);
+		builder.Property(e => e.LocationId).IsRequired(false);
 		builder.Property(e => e.Title).HasMaxLength(255);
 
 		builder.HasOne(d => d.Location)

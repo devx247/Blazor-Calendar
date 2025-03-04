@@ -43,7 +43,7 @@ namespace Blazor.Infrastructure.Migrations
                     b.Property<DateTime?>("From")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("LocationId")
+                    b.Property<int?>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<string>("LongDescription")
@@ -133,8 +133,7 @@ namespace Blazor.Infrastructure.Migrations
                 {
                     b.HasOne("Blazor.Contracts.Models.Location", "Location")
                         .WithMany("OpeningEvents")
-                        .HasForeignKey("LocationId")
-                        .IsRequired();
+                        .HasForeignKey("LocationId");
 
                     b.Navigation("Location");
                 });
