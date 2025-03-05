@@ -103,7 +103,6 @@ spec:
     port: 8081
     targetPort: 8081
   type: LoadBalancer
-  sessionAffinity: ClientIP
 
 # Kubernetes Deployment and Service for Blazor Monitor WorkerService
 ---

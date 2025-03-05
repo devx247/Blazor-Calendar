@@ -18,15 +18,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added a bus monitor">
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added rabbitmq and blazor monitor to kubernetes deployment manifest">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Blazor.Monitor.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Blazor.Monitor.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BlazorCalendar.sln" beforeDir="false" afterPath="$PROJECT_DIR$/BlazorCalendar.sln" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.dcproj" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dcproj" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/k8s/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/deployment.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -413,7 +406,7 @@
       <workItem from="1740737762267" duration="2575000" />
       <workItem from="1741077857342" duration="6204000" />
       <workItem from="1741084099963" duration="1559000" />
-      <workItem from="1741164250805" duration="10719000" />
+      <workItem from="1741164250805" duration="12223000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -487,7 +480,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741171784210</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="+ added rabbitmq and blazor monitor to kubernetes deployment manifest">
+      <option name="closed" value="true" />
+      <created>1741176775168</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1741176775168</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -517,7 +518,8 @@
     <MESSAGE value="+ moved message publishing in mediator handler" />
     <MESSAGE value="+ added calendar-entry post action + bus event" />
     <MESSAGE value="+ added a bus monitor" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added a bus monitor" />
+    <MESSAGE value="+ added rabbitmq and blazor monitor to kubernetes deployment manifest" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added rabbitmq and blazor monitor to kubernetes deployment manifest" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
