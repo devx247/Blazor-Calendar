@@ -1,8 +1,8 @@
 using System.Text.Json;
-using Blazor.Contracts.Events;
+using Blazor.Contracts.IntegrationEvents;
 using MassTransit;
 
-namespace Blazor.UI.Events;
+namespace Blazor.UI.IntegrationEvents;
 
 public sealed class CalendarEntryGetAllConsumer : IConsumer<CalendarEntryGetAllEvent>
 {

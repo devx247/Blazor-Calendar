@@ -38,4 +38,8 @@
 	  <ProjectReference Include="..\Blazor.Infrastructure\Blazor.Infrastructure.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="DomainEvents\" />
+	</ItemGroup>
+
 </Project>

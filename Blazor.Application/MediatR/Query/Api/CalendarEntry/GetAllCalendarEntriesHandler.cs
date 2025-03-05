@@ -1,6 +1,6 @@
 ﻿using Blazor.Application.MediatR.Query.Ui.List;
 using Blazor.Contracts.Dto;
-using Blazor.Contracts.Events;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 using Blazor.Infrastructure.Data;
 using MassTransit;
@@ -12,7 +12,7 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 {
 	public sealed record GetAllCalendarEntriesHandler(
 		IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
-		IPublishEndpoint PublishEndpoint,
+		IBus Bus,
 		ILogger<ListHandler> Logger)
 		: IRequestHandler<GetAllCalendarEntriesQuery, CalendarEntryDto[]>
 	{
@@ -45,7 +45,7 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry
 				
 				var catalogEntryIds = calendarEntryDtos.Select(v => v.Id).ToArray();
 	
-				await PublishEndpoint.Publish(new CalendarEntryGetAllEvent(catalogEntryIds), cancellationToken);
+				await Bus.Publish(new CalendarEntryGetAllEvent(catalogEntryIds), cancellationToken);
 			}
 			catch (Exception e)
 			{

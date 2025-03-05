@@ -22,7 +22,7 @@ try
 {
     var builder = WebApplication.CreateBuilder(args);
 
-    #region Event Bus
+    #region Add Event Bus
 
     builder.Services.AddMassTransit(busConfigurator =>
     {

@@ -8,7 +8,7 @@ using Blazor.Contracts.Services;
 using Blazor.Infrastructure.Data;
 using Blazor.Infrastructure.Data.Seeder;
 using Blazor.UI.Components;
-using Blazor.UI.Events;
+using Blazor.UI.IntegrationEvents;
 using Blazor.UI.State;
 using MassTransit;
 using Microsoft.AspNetCore.Mvc;
@@ -114,12 +114,13 @@ Log.Logger = new LoggerConfiguration()
 
 Log.Information("Starting up!");
 
-IBusControl? busControl;
 try
 {
     await CreateDatabaseWithUser();
 
     var builder = WebApplication.CreateBuilder(args);
+
+    #region Add Event Bus
 
     builder.Services.AddMassTransit(busConfigurator =>
     {
@@ -135,12 +136,13 @@ try
 
             configurator.ConfigureEndpoints(context);
         });
-        
+
         busConfigurator.AddConsumer<CalendarEntryGetAllConsumer>();
         busConfigurator.AddConsumer<CalendarEntryCreatedConsumer>();
-
     });
-    
+
+    #endregion
+
 // Add services to the container.
     builder.Services.AddRazorComponents()
         .AddInteractiveServerComponents();

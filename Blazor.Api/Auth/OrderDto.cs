@@ -1,4 +1,4 @@
-namespace Blazor.Contracts.Dto;
+namespace Blazor.Api.Auth;
 
 public class OrderDto
 {

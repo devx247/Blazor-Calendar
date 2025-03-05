@@ -1,5 +1,5 @@
 using Blazor.Contracts.Dto;
-using Blazor.Contracts.Events;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Contracts.MediatR.Command.Api.CalendarEntry;
 using Blazor.Contracts.Models;
 using Blazor.Infrastructure.Data;
@@ -12,7 +12,7 @@ namespace Blazor.Application.MediatR.Command.Api.CalendarEntry;
 
 public sealed record CreateCalendarEntryHandler(
     IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
-    IPublishEndpoint PublishEndpoint,
+    IBus Bus,
     ILogger<CreateCalendarEntryHandler> Logger)
     : IRequestHandler<CreateCalendarEntryCommand, Contracts.Models.CalendarEntry>
 {
@@ -36,7 +36,7 @@ public sealed record CreateCalendarEntryHandler(
             calendarEntry = dbContext.Add(calendarEntry).Entity;
             await dbContext.SaveChangesAsync(cancellationToken);
             
-            await PublishEndpoint.Publish(new CalendarEntryCreatedEvent(calendarEntry.Id), cancellationToken);
+            await Bus.Publish(new CalendarEntryCreatedEvent(calendarEntry.Id), cancellationToken);
         }
         catch (Exception e)
         {

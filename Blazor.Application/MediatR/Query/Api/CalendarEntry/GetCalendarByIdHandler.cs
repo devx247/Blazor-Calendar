@@ -1,5 +1,4 @@
 using Blazor.Contracts.Dto;
-using Blazor.Contracts.Events;
 using Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 using Blazor.Infrastructure.Data;
 using MassTransit;

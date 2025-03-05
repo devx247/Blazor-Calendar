@@ -1,4 +1,4 @@
-namespace Blazor.Contracts.Events;
+namespace Blazor.Contracts.IntegrationEvents;
 
 public sealed record CalendarEntryGetAllEvent(int[] FetchedIds)
 {
