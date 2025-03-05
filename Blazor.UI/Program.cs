@@ -20,18 +20,17 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 async Task CreateDatabaseWithUser()
 {
-    // Release: Docker Compose (currently)
-#if RELEASE
+#if RELEASE // use-case: docker image built and running in k8s cluster
 	var connectionString =
 		"Server=sqlserver;Database=master;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=true;Encrypt=False";
 #endif
 
-#if DEBUG
+#if DEBUG // use-case: application running locally
     var connectionString =
         "Server=localhost;Database=master;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=true;Encrypt=False";
 #endif
 
-#if DEBUG_DOCKER
+#if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
     var connectionString =
         "Server=tcp:localhost,1433;Database=master;User Id=sa;Password=yourStrong(!)Password;TrustServerCertificate=true;Encrypt=False";
 #endif
@@ -128,7 +127,18 @@ try
 
         busConfigurator.UsingRabbitMq((context, configurator) =>
         {
-            configurator.Host("localhost", "/", h =>
+#if RELEASE // use-case: docker image running in k8s cluster
+            var rabbitmqHostname = "rabbitmq";
+#endif
+
+#if DEBUG // use-case: application running locally 
+            var rabbitmqHostname = "localhost";
+#endif
+
+#if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
+            var rabbitmqHostname = "localhost";
+#endif
+            configurator.Host(rabbitmqHostname, "/", h =>
             {
                 h.Username("guest");
                 h.Password("guest");

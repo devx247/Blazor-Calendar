@@ -78,10 +78,10 @@ Global
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Debug-Docker|Any CPU
 		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug-Docker|Any CPU.ActiveCfg = Debug|Any CPU
-		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug-Docker|Any CPU.Build.0 = Debug|Any CPU
 		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug-Docker|Any CPU.ActiveCfg = Debug-Docker|Any CPU
+		{EDED2DD9-6E00-4D98-BE2E-DAEEDB51DECC}.Debug-Docker|Any CPU.Build.0 = Debug-Docker|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -18,29 +18,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/Blazor.Monitor.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryGetAllConsumerMonitor.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/Properties/launchSettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/Worker.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/appsettings.json" afterDir="false" />
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added a bus monitor">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Auth/OrderDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Auth/OrderDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Command/Api/CalendarEntry/CreateCalendarEntryHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Command/Api/CalendarEntry/CreateCalendarEntryHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetAllCalendarEntriesHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetAllCalendarEntriesHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Events/CalendarEntryCreatedEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryCreatedEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Events/CalendarEntryGetAllEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryGetAllEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Blazor.UI.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Blazor.UI.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Events/CalendarEntryCreatedConsumer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryCreatedConsumer.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Events/CalendarEntryGetAllConsumer.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryGetAllConsumer.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Blazor.Monitor.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Blazor.Monitor.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/BlazorCalendar.sln" beforeDir="false" afterPath="$PROJECT_DIR$/BlazorCalendar.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.dcproj" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.dcproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/deployment.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,6 +46,12 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
@@ -96,6 +89,7 @@
     ".NET Launch Settings Profile.Blazor.Api: https.executor": "Debug",
     ".NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor": "Debug",
     ".NET Launch Settings Profile.Blazor.UI: https.executor": "Debug",
+    "Docker.Blazor.Monitor/Dockerfile.executor": "Run",
     "Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor": "Run",
     "Docker.docker-compose.yml.sqlserver: Compose Deployment.executor": "Debug",
     "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
@@ -117,7 +111,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
+  <component name="RunManager" selected=".NET Launch Settings Profile.Blazor.Api: https">
     <configuration name="Bazor.Monitor" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Bazor.Monitor/Bazor.Monitor.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net9.0" />
@@ -293,6 +287,7 @@
     <configuration name="Blazor.Monitor/Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
       <deployment type="dockerfile">
         <settings>
+          <option name="buildOnly" value="true" />
           <option name="containerName" value="blazor.monitor" />
           <option name="contextFolderPath" value="C:\dev\Blazor-Calendar" />
           <option name="sourceFilePath" value="Blazor.Monitor/Dockerfile" />
@@ -418,7 +413,7 @@
       <workItem from="1740737762267" duration="2575000" />
       <workItem from="1741077857342" duration="6204000" />
       <workItem from="1741084099963" duration="1559000" />
-      <workItem from="1741164250805" duration="5625000" />
+      <workItem from="1741164250805" duration="10719000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -484,7 +479,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741085622417</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="+ added a bus monitor">
+      <option name="closed" value="true" />
+      <created>1741171784210</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1741171784210</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -513,7 +516,8 @@
     <MESSAGE value="+ added masstransit rabbitmq" />
     <MESSAGE value="+ moved message publishing in mediator handler" />
     <MESSAGE value="+ added calendar-entry post action + bus event" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added calendar-entry post action + bus event" />
+    <MESSAGE value="+ added a bus monitor" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added a bus monitor" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -103,6 +103,51 @@ spec:
     port: 8081
     targetPort: 8081
   type: LoadBalancer
+  sessionAffinity: ClientIP
+
+# Kubernetes Deployment and Service for Blazor Monitor WorkerService
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blazor-monitor
+  namespace: blazor-calendar
+  labels:
+    app: blazor-monitor
+spec:
+  replicas: 1 # Worker services typically don't need multiple replicas unless needed
+  selector:
+    matchLabels:
+      app: blazor-monitor
+  template:
+    metadata:
+      labels:
+        app: blazor-monitor
+    spec:
+      containers:
+        - name: blazor-monitor
+          image: blazormonitor:latest # The built image for the WorkerService
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 7050 # Example; replace with your WorkerService's actual ports if needed
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: Development
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: blazor-monitor
+  namespace: blazor-calendar
+spec:
+  selector:
+    app: blazor-monitor
+  type: ClusterIP # Typically, WorkerServices don’t require external access
+  ports:
+    - name: unused
+      protocol: TCP
+      port: 7050 # Match the container port
+      targetPort: 7050
 
 
 
@@ -156,4 +201,57 @@ spec:
   - protocol: TCP
     port: 1433
     targetPort: 1433
+  type: LoadBalancer
+
+# Kubernetes Deployment and Service for RabbitMQ
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  namespace: blazor-calendar
+  labels:
+    app: rabbitmq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:3-management # RabbitMQ with Management UI
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5672 # Messaging Port
+            - containerPort: 15672 # Management UI Port
+          env:
+            - name: RABBITMQ_DEFAULT_USER
+              value: guest # Default Username (change if needed)
+            - name: RABBITMQ_DEFAULT_PASS
+              value: guest # Default Password (change if needed)
+            - name: RABBITMQ_NODENAME
+              value: my-rabbitmq-node
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: blazor-calendar
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - name: messaging
+      protocol: TCP
+      port: 5672 # Messaging Port
+      targetPort: 5672
+    - name: ui
+      protocol: TCP
+      port: 15672 # Management UI Port
+      targetPort: 15672
   type: LoadBalancer

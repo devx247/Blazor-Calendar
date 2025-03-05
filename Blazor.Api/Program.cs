@@ -30,7 +30,18 @@ try
 
         busConfigurator.UsingRabbitMq((context, configurator) =>
         {
-            configurator.Host("localhost", "/", h =>
+#if RELEASE // use-case: docker image running in k8s cluster
+            var rabbitmqHostname = "rabbitmq";
+#endif
+
+#if DEBUG // use-case: application running locally 
+            var rabbitmqHostname = "localhost";
+#endif
+
+#if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
+            var rabbitmqHostname = "localhost";
+#endif
+            configurator.Host(rabbitmqHostname, "/", h =>
             {
                 h.Username("guest");
                 h.Password("guest");
