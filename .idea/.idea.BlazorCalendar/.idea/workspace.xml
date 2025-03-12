@@ -18,11 +18,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="updated helm chart">
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added rabbitmq to helm chart">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/k8s/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/deployment.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -419,7 +418,7 @@
       <workItem from="1741689681011" duration="2390000" />
       <workItem from="1741766575276" duration="773000" />
       <workItem from="1741773085137" duration="4501000" />
-      <workItem from="1741777637808" duration="5113000" />
+      <workItem from="1741777637808" duration="7490000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -525,7 +524,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741778656314</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="+ added rabbitmq to helm chart">
+      <option name="closed" value="true" />
+      <created>1741783227135</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1741783227135</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -559,7 +566,8 @@
     <MESSAGE value="- removed not working sticky session" />
     <MESSAGE value="+ set replica:1 on blazor-ui to temp. mitigate sticky session issue in k8s" />
     <MESSAGE value="updated helm chart" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated helm chart" />
+    <MESSAGE value="+ added rabbitmq to helm chart" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added rabbitmq to helm chart" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

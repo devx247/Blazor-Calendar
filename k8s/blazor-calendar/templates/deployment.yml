@@ -239,3 +239,31 @@ spec:
       protocol: {{ .protocol}}
   {{- end }}
   type: {{ .Values.rabbitmq.type}}
+  
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-blazor-monitor
+  labels:
+    app: blazor-monitor
+  {{- include "blazor-calendar.labels" . | nindent 4}}
+spec:
+  replicas: {{ .Values.blazormonitor.blazormonitor.replicas}}
+  selector:
+    matchLabels:
+      app: blazor-monitor
+  template:
+    metadata:
+      labels:
+        app: blazor-monitor
+      {{- include "blazor-calendar.selectorLabels" . | nindent 8}}
+    spec:
+      containers:
+        - name: blazor-monitor
+          image: {{ .Values.blazormonitor.blazormonitor.image.repository}}:{{ .Values.blazormonitor.blazormonitor.image.tag}}
+          imagePullPolicy: Never
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: {{ quote .Values.blazormonitor.blazormonitor.env.ASPNETCORE_ENVIRONMENT}}

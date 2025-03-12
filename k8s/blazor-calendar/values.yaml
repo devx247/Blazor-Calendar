@@ -42,6 +42,16 @@ blazorUi:
       targetPort: 8085
   replicas: 1
   type: LoadBalancer
+blazormonitor:
+  blazormonitor:
+    env:
+      ASPNETCORE_ENVIRONMENT: Development
+    image:
+      repository: blazormonitor
+      tag: latest
+    replicas: 1
+  type: ClusterIP
+
 kubernetesClusterDomain: cluster.local
 mssql:
   mssql:
