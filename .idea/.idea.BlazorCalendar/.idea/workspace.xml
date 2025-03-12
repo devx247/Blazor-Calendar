@@ -20,7 +20,10 @@
   <component name="ChangeListManager">
     <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/Chart.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/Chart.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/templates/_helpers.tpl" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/templates/_helpers.tpl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/templates/deployment.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,6 +66,16 @@
   ],
   &quot;isMigrated&quot;: true
 }</component>
+  <component name="KubernetesSettings">
+    <option name="helmParameters">
+      <HelmParameters>
+        <option name="chartPath" value="$PROJECT_DIR$/k8s/blazor-calendar" />
+        <option name="valuesFiles">
+          <option value="values.yaml" />
+        </option>
+      </HelmParameters>
+    </option>
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
@@ -404,7 +417,10 @@
       <workItem from="1741084099963" duration="1559000" />
       <workItem from="1741164250805" duration="12815000" />
       <workItem from="1741258791052" duration="2478000" />
-      <workItem from="1741689681011" duration="469000" />
+      <workItem from="1741689681011" duration="2390000" />
+      <workItem from="1741766575276" duration="773000" />
+      <workItem from="1741773085137" duration="4501000" />
+      <workItem from="1741777637808" duration="332000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -494,7 +510,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741178682564</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="+ set replica:1 on blazor-ui to temp. mitigate sticky session issue in k8s">
+      <option name="closed" value="true" />
+      <created>1741692719956</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1741692719956</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -526,7 +550,8 @@
     <MESSAGE value="+ added a bus monitor" />
     <MESSAGE value="+ added rabbitmq and blazor monitor to kubernetes deployment manifest" />
     <MESSAGE value="- removed not working sticky session" />
-    <option name="LAST_COMMIT_MESSAGE" value="- removed not working sticky session" />
+    <MESSAGE value="+ set replica:1 on blazor-ui to temp. mitigate sticky session issue in k8s" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ set replica:1 on blazor-ui to temp. mitigate sticky session issue in k8s" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

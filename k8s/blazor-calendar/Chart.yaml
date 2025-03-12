@@ -19,3 +19,12 @@ version: 0.1.0
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
 appVersion: "0.1.0"
+
+icon: "https://example.com/icon.png"
+sources:
+  - "https://dev.azure.com/zone-eric/Public/_git/Blazor-Calendar"
+maintainers:
+  - name: "Eric Brunner"
+    email: "erich.brunner@live.at"
+    url: "https://dev-zone.azurewebsites.net"
+    

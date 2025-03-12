@@ -18,24 +18,27 @@ spec:
       {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
     spec:
       containers:
-      - env:
-        - name: ASPNETCORE_ENVIRONMENT
-          value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreEnvironment }}
-        - name: ASPNETCORE_URLS
-          value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreUrls }}
-        - name: ConnectionStrings__DefaultConnection
-          value: {{ quote .Values.blazorApi.blazorApi.env.connectionstringsDefaultconnection
+        - env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreEnvironment }}
+            - name: ASPNETCORE_URLS
+              value: {{ quote .Values.blazorApi.blazorApi.env.aspnetcoreUrls }}
+            - name: ConnectionStrings__DefaultConnection
+              value: {{ quote .Values.blazorApi.blazorApi.env.connectionstringsDefaultconnection
             }}
-        - name: KUBERNETES_CLUSTER_DOMAIN
-          value: {{ quote .Values.kubernetesClusterDomain }}
-        image: {{ .Values.blazorApi.blazorApi.image.repository }}:{{ .Values.blazorApi.blazorApi.image.tag
+            - name: KUBERNETES_CLUSTER_DOMAIN
+              value: {{ quote .Values.kubernetesClusterDomain }}
+          image: {{ .Values.blazorApi.blazorApi.image.repository }}:{{ .Values.blazorApi.blazorApi.image.tag
           | default .Chart.AppVersion }}
-        imagePullPolicy: {{ .Values.blazorApi.blazorApi.imagePullPolicy }}
-        name: blazor-api
-        ports:
-        - containerPort: 5069
-        - containerPort: 7230
-        resources: {}
+          imagePullPolicy: {{ .Values.blazorApi.blazorApi.imagePullPolicy }}
+          name: blazor-api
+          ports:
+          {{- range .Values.blazorApi.ports }}
+            - name: {{ .name }}
+              containerPort: {{ .targetPort }}
+              protocol: {{ .protocol }}
+          {{- end }}
+          resources: { }
 ---
 apiVersion: v1
 kind: Service
@@ -49,7 +52,13 @@ spec:
     app: blazor-api
     {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
   ports:
-  {{- .Values.blazorApi.ports | toYaml | nindent 2 }}
+  {{- range .Values.blazorApi.ports }}
+    - name: {{ .name }}
+      port: {{ .port }}
+      targetPort: {{ .targetPort }}
+      protocol: {{ .protocol }}
+  {{- end }}
+
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -71,24 +80,27 @@ spec:
       {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
     spec:
       containers:
-      - env:
-        - name: ASPNETCORE_ENVIRONMENT
-          value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreEnvironment }}
-        - name: ASPNETCORE_URLS
-          value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreUrls }}
-        - name: ConnectionStrings__DefaultConnection
-          value: {{ quote .Values.blazorUi.blazorUi.env.connectionstringsDefaultconnection
+        - env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreEnvironment }}
+            - name: ASPNETCORE_URLS
+              value: {{ quote .Values.blazorUi.blazorUi.env.aspnetcoreUrls }}
+            - name: ConnectionStrings__DefaultConnection
+              value: {{ quote .Values.blazorUi.blazorUi.env.connectionstringsDefaultconnection
             }}
-        - name: KUBERNETES_CLUSTER_DOMAIN
-          value: {{ quote .Values.kubernetesClusterDomain }}
-        image: {{ .Values.blazorUi.blazorUi.image.repository }}:{{ .Values.blazorUi.blazorUi.image.tag
+            - name: KUBERNETES_CLUSTER_DOMAIN
+              value: {{ quote .Values.kubernetesClusterDomain }}
+          image: {{ .Values.blazorUi.blazorUi.image.repository }}:{{ .Values.blazorUi.blazorUi.image.tag
           | default .Chart.AppVersion }}
-        imagePullPolicy: {{ .Values.blazorUi.blazorUi.imagePullPolicy }}
-        name: blazor-ui
-        ports:
-        - containerPort: 8084
-        - containerPort: 8085
-        resources: {}
+          imagePullPolicy: {{ .Values.blazorUi.blazorUi.imagePullPolicy }}
+          name: blazor-ui
+          ports:
+          {{- range .Values.blazorUi.ports }}
+            - name: {{ .name}}
+              containerPort: {{ .targetPort}}
+              protocol: {{ .protocol}}
+          {{- end }}
+          resources: { }
 ---
 apiVersion: v1
 kind: Service
@@ -102,7 +114,12 @@ spec:
     app: blazor-ui
     {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
   ports:
-  {{- .Values.blazorUi.ports | toYaml | nindent 2 }}
+  {{- range .Values.blazorUi.ports }}
+    - name: {{ .name}}
+      port: {{ .port}}
+      targetPort: {{ .targetPort}}
+      protocol: {{ .protocol}}
+  {{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -124,27 +141,27 @@ spec:
       {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
     spec:
       containers:
-      - env:
-        - name: ACCEPT_EULA
-          value: {{ quote .Values.mssql.mssql.env.acceptEula }}
-        - name: SA_PASSWORD
-          value: {{ quote .Values.mssql.mssql.env.saPassword }}
-        - name: MSSQL_PID
-          value: {{ quote .Values.mssql.mssql.env.mssqlPid }}
-        - name: KUBERNETES_CLUSTER_DOMAIN
-          value: {{ quote .Values.kubernetesClusterDomain }}
-        image: {{ .Values.mssql.mssql.image.repository }}:{{ .Values.mssql.mssql.image.tag
+        - env:
+            - name: ACCEPT_EULA
+              value: {{ quote .Values.mssql.mssql.env.acceptEula }}
+            - name: SA_PASSWORD
+              value: {{ quote .Values.mssql.mssql.env.saPassword }}
+            - name: MSSQL_PID
+              value: {{ quote .Values.mssql.mssql.env.mssqlPid }}
+            - name: KUBERNETES_CLUSTER_DOMAIN
+              value: {{ quote .Values.kubernetesClusterDomain }}
+          image: {{ .Values.mssql.mssql.image.repository }}:{{ .Values.mssql.mssql.image.tag
           | default .Chart.AppVersion }}
-        name: mssql
-        ports:
-        - containerPort: 1433
-        resources: {}
-        volumeMounts:
-        - mountPath: /var/opt/mssql
-          name: mssql-data
+          name: mssql
+          ports:
+            - containerPort: 1433
+          resources: { }
+          volumeMounts:
+            - mountPath: /var/opt/mssql
+              name: mssql-data
       volumes:
-      - emptyDir: {}
-        name: mssql-data
+        - emptyDir: { }
+          name: mssql-data
 ---
 apiVersion: v1
 kind: Service
