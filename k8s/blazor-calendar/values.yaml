@@ -10,14 +10,14 @@ blazorApi:
       tag: latest
     imagePullPolicy: Never
   ports:
-  - name: http
-    port: 5069
-    protocol: TCP
-    targetPort: 5069
-  - name: https
-    port: 7230
-    protocol: TCP
-    targetPort: 7230
+    - name: http
+      port: 5069
+      protocol: TCP
+      targetPort: 5069
+    - name: https
+      port: 7230
+      protocol: TCP
+      targetPort: 7230
   replicas: 2
   type: LoadBalancer
 blazorUi:
@@ -32,14 +32,14 @@ blazorUi:
       tag: latest
     imagePullPolicy: Never
   ports:
-  - name: http
-    port: 8080
-    protocol: TCP
-    targetPort: 8080
-  - name: https
-    port: 8085
-    protocol: TCP
-    targetPort: 8085
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    - name: https
+      port: 8085
+      protocol: TCP
+      targetPort: 8085
   replicas: 1
   type: LoadBalancer
 kubernetesClusterDomain: cluster.local
@@ -55,7 +55,27 @@ mssql:
   replicas: 1
 sqlserver:
   ports:
-  - port: 1433
-    protocol: TCP
-    targetPort: 1433
+    - port: 1433
+      protocol: TCP
+      targetPort: 1433
+  type: LoadBalancer
+rabbitmq:
+  rabbitmq:
+    env:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_NODENAME: my-rabbitmq-node
+    image:
+      repository: rabbitmq
+      tag: 3-management
+  ports:
+    - name: messaging
+      port: 5672
+      protocol: TCP
+      targetPort: 5672
+    - name: ui
+      port: 15672
+      protocol: TCP
+      targetPort: 15672
+  replicas: 1
   type: LoadBalancer

@@ -154,7 +154,10 @@ spec:
           | default .Chart.AppVersion }}
           name: mssql
           ports:
-            - containerPort: 1433
+          {{- range .Values.sqlserver.ports }}
+            - containerPort: {{ .targetPort}}
+              protocol: {{ .protocol}}
+          {{- end }}
           resources: { }
           volumeMounts:
             - mountPath: /var/opt/mssql
@@ -175,4 +178,64 @@ spec:
     app: mssql
     {{- include "blazor-calendar.selectorLabels" . | nindent 4 }}
   ports:
-  {{- .Values.sqlserver.ports | toYaml | nindent 2 }}
+  {{- range .Values.sqlserver.ports }}
+    - port: {{ .port}}
+      protocol: {{ .protocol}}
+      targetPort: {{ .targetPort}}
+  {{- end }}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "blazor-calendar.fullname" . }}-rabbitmq
+  labels:
+    app: rabbitmq
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.rabbitmq.replicas }}
+  selector:
+    matchLabels:
+      app: rabbitmq
+    {{- include "blazor-calendar.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+      {{- include "blazor-calendar.selectorLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - env:
+            - name: RABBITMQ_DEFAULT_USER
+              value: {{ quote .Values.rabbitmq.rabbitmq.env.RABBITMQ_DEFAULT_USER}}
+            - name: RABBITMQ_DEFAULT_PASS
+              value: {{ quote .Values.rabbitmq.rabbitmq.env.RABBITMQ_DEFAULT_PASS}}
+            - name: RABBITMQ_NODENAME
+              value: {{ quote .Values.rabbitmq.rabbitmq.env.RABBITMQ_NODENAME}}
+          name: rabbitmq
+          image: {{ .Values.rabbitmq.rabbitmq.image.repository }}:{{ .Values.rabbitmq.rabbitmq.image.tag}}
+          imagePullPolicy: Always
+          ports:
+          {{- range .Values.rabbitmq.ports }}
+            - name: {{ .name}}
+              containerPort: {{ .targetPort}}
+              protocol: {{ .protocol}}
+          {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  labels:
+  {{- include "blazor-calendar.labels" . | nindent 4 }}
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+  {{- range .Values.rabbitmq.ports }}
+    - name: {{ .name}}
+      port: {{ .port}}
+      targetPort: {{ .targetPort}}
+      protocol: {{ .protocol}}
+  {{- end }}
+  type: {{ .Values.rabbitmq.type}}

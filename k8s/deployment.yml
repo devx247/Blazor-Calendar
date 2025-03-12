@@ -1,4 +1,5 @@
 # Kubernetes Deployment and Service for Blazor API
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -49,7 +50,6 @@ spec:
     port: 7230
     targetPort: 7230
   type: LoadBalancer
-
 
 # Kubernetes Deployment and Service for Blazor UI
 ---
@@ -103,7 +103,7 @@ spec:
     port: 8081
     targetPort: 8081
   type: LoadBalancer
-
+  
 # Kubernetes Deployment and Service for Blazor Monitor WorkerService
 ---
 apiVersion: apps/v1
