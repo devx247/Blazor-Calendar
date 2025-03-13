@@ -68,6 +68,11 @@ namespace Blazor.Api.Controllers
 			return Ok(result);
 		}
 		
+		/// <summary>
+		/// Create a calendar entry
+		/// </summary>
+		/// <param name="calendarEntryDto"></param>
+		/// <returns></returns>
 		[HttpPost]
 		public async Task<IActionResult> CreateCalendarEntry([FromBody] CalendarEntryDto? calendarEntryDto)
 		{

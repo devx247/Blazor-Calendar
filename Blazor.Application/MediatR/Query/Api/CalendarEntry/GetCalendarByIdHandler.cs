@@ -1,4 +1,5 @@
 using Blazor.Contracts.Dto;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Contracts.MediatR.Query.Api.CalendarEntry;
 using Blazor.Infrastructure.Data;
 using MassTransit;
@@ -10,6 +11,7 @@ namespace Blazor.Application.MediatR.Query.Api.CalendarEntry;
 
 public sealed record GetCalendarByIdHandler(
     IDbContextFactory<BlazorCalendarDbContext> DbContextFactory,
+    IBus Bus,
     ILogger<GetCalendarEntryByIdQuery> Logger) : IRequestHandler<GetCalendarEntryByIdQuery, CalendarEntryDto?>
 {
     public async Task<CalendarEntryDto?> Handle(GetCalendarEntryByIdQuery request, CancellationToken cancellationToken)
@@ -41,6 +43,10 @@ public sealed record GetCalendarByIdHandler(
                         Street = calendarEntry.Location.Street,
                     },
                 };
+
+                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, "REGULAR"), cancellationToken);
+                await Task.Delay(1000, cancellationToken);
+                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, "IRREGULAR"), cancellationToken);
             }
         }
         catch (Exception e)

@@ -1,6 +1,7 @@
 using Bazor.Monitor;
-using Bazor.Monitor.IntegrationEvents;
+using Blazor.Monitor.IntegrationEvents;
 using MassTransit;
+using RabbitMQ.Client;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -21,7 +22,7 @@ builder.Services.AddMassTransit(busConfigurator =>
 #endif
 
 #if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
-            var rabbitmqHostname = "localhost";
+        var rabbitmqHostname = "localhost";
 #endif
 
         cfg.Host(rabbitmqHostname, "/", h =>
@@ -29,6 +30,22 @@ builder.Services.AddMassTransit(busConfigurator =>
             h.Username("guest");
             h.Password("guest");
         });
+
+        #region CalendarEntryTopicEvent sent to a Topic Exchange
+
+        cfg.ReceiveEndpoint("regular-calendarevents", x =>
+        {
+            x.ConfigureConsumeTopology = false; // This prevents MassTransit from automatically binding
+            x.Consumer<CalendarEntryRegularTopicMonitor>();
+            x.Bind("calendar-topic-exchange", s =>
+            {
+                s.RoutingKey = "REGULAR"; // Make sure this matches the publisher’s routing key
+                s.ExchangeType = ExchangeType.Topic;
+            });
+        });
+
+        #endregion
+
         cfg.ConfigureEndpoints(context);
     });
 

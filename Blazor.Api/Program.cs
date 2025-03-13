@@ -1,6 +1,7 @@
 using System.Reflection;
 using Blazor.Api.Auth;
 using Blazor.Application.MediatR.Query.Api.CalendarEntry;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Infrastructure.Data;
 using MassTransit;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using RabbitMQ.Client;
 using Serilog;
 
 
@@ -46,6 +48,26 @@ try
                 h.Username("guest");
                 h.Password("guest");
             });
+
+            #region CalendarEntryTopicEvent sent to a Topic Exchange
+
+            configurator.Message<CalendarEntryTopicEvent>(e =>
+            {
+                e.SetEntityName("calendar-topic-exchange"); // the exchange-name
+            });
+
+            configurator.Send<CalendarEntryTopicEvent>(x =>
+            {
+                x.UseRoutingKeyFormatter(ctx => ctx.Message.Topic);
+            });
+
+            configurator.Publish<CalendarEntryTopicEvent>(x =>
+            {
+                x.ExchangeType = ExchangeType.Topic;
+            });
+
+            #endregion
+
 
             configurator.ConfigureEndpoints(context);
         });

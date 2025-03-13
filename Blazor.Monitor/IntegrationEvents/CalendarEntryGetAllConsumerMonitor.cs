@@ -2,7 +2,7 @@ using System.Text.Json;
 using Blazor.Contracts.IntegrationEvents;
 using MassTransit;
 
-namespace Bazor.Monitor.IntegrationEvents;
+namespace Blazor.Monitor.IntegrationEvents;
 
 public class CalendarEntryGetAllConsumerMonitor : IConsumer<CalendarEntryGetAllEvent>
 {
