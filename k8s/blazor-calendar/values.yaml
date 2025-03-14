@@ -6,7 +6,7 @@ blazorApi:
       connectionstringsDefaultconnection: Server=sqlserver;Database=BlazorCalendarDB;User
         Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
     image:
-      repository: blazorapi
+      repository: ericbrunner/blazorapi
       tag: latest
     imagePullPolicy: Never
   ports:
@@ -28,7 +28,7 @@ blazorUi:
       connectionstringsDefaultconnection: Server=sqlserver;Database=BlazorCalendarDB;User
         Id=blazor_admin;Password=my_blazor_calendar_$1;TrustServerCertificate=true;Encrypt=False
     image:
-      repository: blazorui
+      repository: ericbrunner/blazorui
       tag: latest
     imagePullPolicy: Never
   ports:
@@ -47,7 +47,7 @@ blazormonitor:
     env:
       ASPNETCORE_ENVIRONMENT: Development
     image:
-      repository: blazormonitor
+      repository: ericbrunner/blazormonitor
       tag: latest
     replicas: 1
   type: ClusterIP

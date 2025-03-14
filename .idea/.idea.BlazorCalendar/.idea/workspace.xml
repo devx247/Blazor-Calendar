@@ -18,19 +18,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Queues.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Topics.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryIrregularTopicUiConsumer.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryRegularTopicUiConsumer.cs" afterDir="false" />
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added some exploration on exchanges, topics and queues">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryRegularTopicMonitor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryRegularTopicMonitor.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/appsettings.Development.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,6 +74,9 @@
     </option>
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
 }</component>
@@ -92,35 +85,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.Api: https.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.UI: https.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.Blazor.Monitor/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yml.sqlserver: Compose Deployment.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.Bazor.Monitor.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.Api: https.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.UI: https.executor": "Debug",
+    "Docker.Blazor.Monitor/Dockerfile.executor": "Run",
+    "Docker.Blazor.UI/Dockerfile.executor": "Run",
+    "Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yml.sqlserver: Compose Deployment.executor": "Debug",
+    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
-      &quot;C#&quot;
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "C#"
     ]
   }
-}</component>
-  <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
+}]]></component>
+  <component name="RunManager" selected="Docker.Blazor.Monitor/Dockerfile">
     <configuration name="Bazor.Monitor" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Bazor.Monitor/Bazor.Monitor.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net9.0" />
@@ -284,8 +278,10 @@
     <configuration name="Blazor.Api/Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
       <deployment type="dockerfile">
         <settings>
+          <option name="imageTag" value="blazorapi" />
+          <option name="buildOnly" value="true" />
           <option name="containerName" value="blazor.api" />
-          <option name="contextFolderPath" value="C:\dev\Blazor-Calendar" />
+          <option name="contextFolderPath" value="." />
           <option name="publishAllPorts" value="true" />
           <option name="sourceFilePath" value="Blazor.Api/Dockerfile" />
         </settings>
@@ -296,9 +292,10 @@
     <configuration name="Blazor.Monitor/Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
       <deployment type="dockerfile">
         <settings>
+          <option name="imageTag" value="blazormonitor" />
           <option name="buildOnly" value="true" />
           <option name="containerName" value="blazor.monitor" />
-          <option name="contextFolderPath" value="C:\dev\Blazor-Calendar" />
+          <option name="contextFolderPath" value="." />
           <option name="sourceFilePath" value="Blazor.Monitor/Dockerfile" />
         </settings>
       </deployment>
@@ -308,8 +305,10 @@
     <configuration name="Blazor.UI/Dockerfile" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
       <deployment type="dockerfile">
         <settings>
+          <option name="imageTag" value="blazorui" />
+          <option name="buildOnly" value="true" />
           <option name="containerName" value="blazor.ui" />
-          <option name="contextFolderPath" value="C:\dev\Blazor-Calendar" />
+          <option name="contextFolderPath" value="." />
           <option name="publishAllPorts" value="true" />
           <option name="sourceFilePath" value="Blazor.UI/Dockerfile" />
         </settings>
@@ -431,7 +430,7 @@
       <workItem from="1741857542756" duration="7265000" />
       <workItem from="1741865010012" duration="771000" />
       <workItem from="1741941540339" duration="2532000" />
-      <workItem from="1741946404971" duration="2624000" />
+      <workItem from="1741946404971" duration="5348000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -561,7 +560,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741865767416</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="+ added some exploration on exchanges, topics and queues">
+      <option name="closed" value="true" />
+      <created>1741949356408</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1741949356408</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -598,7 +605,8 @@
     <MESSAGE value="+ added rabbitmq to helm chart" />
     <MESSAGE value="+ added blazor monitor to helm chart" />
     <MESSAGE value="+ added some PoC sample of a Topic based Exchange" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added some PoC sample of a Topic based Exchange" />
+    <MESSAGE value="+ added some exploration on exchanges, topics and queues" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added some exploration on exchanges, topics and queues" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
