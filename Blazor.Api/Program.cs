@@ -4,6 +4,7 @@ using Blazor.Application.MediatR.Query.Api.CalendarEntry;
 using Blazor.Contracts.IntegrationEvents;
 using Blazor.Infrastructure.Data;
 using MassTransit;
+using MassTransit.RabbitMqTransport.Topology;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
@@ -53,7 +54,7 @@ try
 
             configurator.Message<CalendarEntryTopicEvent>(e =>
             {
-                e.SetEntityName("calendar-topic-exchange"); // the exchange-name
+                e.SetEntityName(Exchanges.CalendarTopicExchange); // the exchange-name
             });
 
             configurator.Send<CalendarEntryTopicEvent>(x =>

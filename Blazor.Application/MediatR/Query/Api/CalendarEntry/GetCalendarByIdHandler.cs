@@ -44,9 +44,9 @@ public sealed record GetCalendarByIdHandler(
                     },
                 };
 
-                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, "REGULAR"), cancellationToken);
+                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, Topics.Regular), cancellationToken);
                 await Task.Delay(1000, cancellationToken);
-                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, "IRREGULAR"), cancellationToken);
+                await Bus.Publish(new CalendarEntryTopicEvent(calendarEntry.Id, Topics.Irregular), cancellationToken);
             }
         }
         catch (Exception e)

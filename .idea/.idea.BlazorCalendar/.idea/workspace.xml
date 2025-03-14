@@ -19,14 +19,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryTopicEvent.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryRegularTopicMonitor.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Queues.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Topics.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryIrregularTopicUiConsumer.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Blazor.UI/IntegrationEvents/CalendarEntryRegularTopicUiConsumer.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Controllers/CalendarEntryController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Application/MediatR/Query/Api/CalendarEntry/GetCalendarByIdHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryGetAllConsumerMonitor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryGetAllConsumerMonitor.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryRegularTopicMonitor.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/IntegrationEvents/CalendarEntryRegularTopicMonitor.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/appsettings.Development.json" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/appsettings.Development.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,11 +49,8 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2b3cf01714fd98ff7f12316ce766442f76ff6a46a8ffb780ec8550953d47b94c/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/71d1ed3c8b415869f7243ab3f241b707029e768647d1e2161adb67410746e/IPublishEndpoint.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/75d9d8574a178b835a0139565e255b650614623b8c4fe80c764a2e0aaccba4/ReferenceType.cs" root0="SKIP_HIGHLIGHTING" />
@@ -59,6 +60,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bd87fdcf179a12a446df5bbda89d9a3ebb113f3234816db2d611c6dbdc59729/ProducesResponseTypeAttribute.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e06ae1c2c188abb8b8a5b1f2fda73f4d9f2148ba7070b9bee3750fe214e4264/MarkupString.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Blazor.Contracts/MediatR/Query/Api/CalendarEntry/GetCalendarEntryByIdQuery.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Blazor.Monitor/Program.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Blazor.UI/Program.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
@@ -427,7 +429,9 @@
       <workItem from="1741773085137" duration="4501000" />
       <workItem from="1741777637808" duration="7767000" />
       <workItem from="1741857542756" duration="7265000" />
-      <workItem from="1741865010012" duration="622000" />
+      <workItem from="1741865010012" duration="771000" />
+      <workItem from="1741941540339" duration="2532000" />
+      <workItem from="1741946404971" duration="2624000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -549,7 +553,15 @@
       <option name="project" value="LOCAL" />
       <updated>1741785518697</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="+ added some PoC sample of a Topic based Exchange">
+      <option name="closed" value="true" />
+      <created>1741865767416</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1741865767416</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -585,7 +597,8 @@
     <MESSAGE value="updated helm chart" />
     <MESSAGE value="+ added rabbitmq to helm chart" />
     <MESSAGE value="+ added blazor monitor to helm chart" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added blazor monitor to helm chart" />
+    <MESSAGE value="+ added some PoC sample of a Topic based Exchange" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ added some PoC sample of a Topic based Exchange" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

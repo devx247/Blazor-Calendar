@@ -1,4 +1,5 @@
 using Bazor.Monitor;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Monitor.IntegrationEvents;
 using MassTransit;
 using RabbitMQ.Client;
@@ -33,13 +34,13 @@ builder.Services.AddMassTransit(busConfigurator =>
 
         #region CalendarEntryTopicEvent sent to a Topic Exchange
 
-        cfg.ReceiveEndpoint("regular-calendarevents", x =>
+        cfg.ReceiveEndpoint(Queues.RegularCalendarEventsForMonitor, x =>
         {
             x.ConfigureConsumeTopology = false; // This prevents MassTransit from automatically binding
             x.Consumer<CalendarEntryRegularTopicMonitor>();
-            x.Bind("calendar-topic-exchange", s =>
+            x.Bind(Exchanges.CalendarTopicExchange, s =>
             {
-                s.RoutingKey = "REGULAR"; // Make sure this matches the publisher’s routing key
+                s.RoutingKey = Topics.Regular; // Make sure this matches the publisher’s routing key
                 s.ExchangeType = ExchangeType.Topic;
             });
         });

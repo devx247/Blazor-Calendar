@@ -3,6 +3,7 @@ using Blazor.Application.Sanitizer;
 using Blazor.Application.Services;
 using Blazor.Application.ViewModels.CalendarEntry;
 using Blazor.Contracts;
+using Blazor.Contracts.IntegrationEvents;
 using Blazor.Contracts.Sanitizer;
 using Blazor.Contracts.Services;
 using Blazor.Infrastructure.Data;
@@ -14,6 +15,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using RabbitMQ.Client;
 using Serilog;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
@@ -144,6 +146,30 @@ try
                 h.Password("guest");
             });
 
+            #region CalendarEntryTopicEvent sent to a Topic Exchange
+
+            configurator.ReceiveEndpoint(Queues.RegularCalendarEventsForUi, x =>
+            {
+                x.ConfigureConsumeTopology = false; // This prevents MassTransit from automatically binding
+                x.Consumer<CalendarEntryRegularTopicUiConsumer>();
+                x.Bind(Exchanges.CalendarTopicExchange, s =>
+                {
+                    s.RoutingKey = Topics.Regular; // Make sure this matches the publisher’s routing key
+                    s.ExchangeType = ExchangeType.Topic;
+                });
+            });
+
+            configurator.ReceiveEndpoint(Queues.IrregularCalendarEvents, x =>
+            {
+                x.ConfigureConsumeTopology = false; // This prevents MassTransit from automatically binding
+                x.Consumer<CalendarEntryIrregularTopicUiConsumer>();
+                x.Bind(Exchanges.CalendarTopicExchange, s =>
+                {
+                    s.RoutingKey = Topics.Irregular; // Make sure this matches the publisher’s routing key
+                    s.ExchangeType = ExchangeType.Topic;
+                });
+            });
+            #endregion
             configurator.ConfigureEndpoints(context);
         });
 

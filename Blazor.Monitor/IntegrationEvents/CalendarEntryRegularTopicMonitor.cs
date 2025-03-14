@@ -9,7 +9,7 @@ public class CalendarEntryRegularTopicMonitor : IConsumer<CalendarEntryTopicEven
     public Task Consume(ConsumeContext<CalendarEntryTopicEvent> context)
     {
         var jsonMessage = JsonSerializer.Serialize(context.Message);
-        Console.WriteLine($"MessageBus Monitor - {nameof(CalendarEntryGetAllEvent)} received: {jsonMessage}");
+        Console.WriteLine($"MessageBus Monitor - {nameof(CalendarEntryTopicEvent)} received: {jsonMessage}");
         return Task.CompletedTask;
     }
 }
