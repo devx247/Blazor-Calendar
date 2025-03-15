@@ -54,7 +54,7 @@ try
 
             configurator.Message<CalendarEntryTopicEvent>(e =>
             {
-                e.SetEntityName(Exchanges.CalendarTopicExchange); // the exchange-name
+                e.SetEntityName(Exchanges.CalendarTopicExchange); // the custom exchange-name
             });
 
             configurator.Send<CalendarEntryTopicEvent>(x =>

@@ -18,9 +18,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ added some exploration on exchanges, topics and queues">
+    <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ packed helm chart">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/k8s/blazor-calendar/values.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Blazor.Contracts.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/Blazor.Contracts.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryCreatedEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryCreatedEvent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryGetAllEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryGetAllEvent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryTopicEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryTopicEvent.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,6 +44,26 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2b3cf01714fd98ff7f12316ce766442f76ff6a46a8ffb780ec8550953d47b94c/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
@@ -46,6 +71,7 @@
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/75d9d8574a178b835a0139565e255b650614623b8c4fe80c764a2e0aaccba4/ReferenceType.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8b54769c1b6b1b5386dcaf41ab276b626b8fd0a74370237819e61caed5d3d1/IPublishObserverConnector.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/98aa3ca65a4f3c75b43611f4e8711e4f1eb0c535f2caac8b7d8c5082e4c72cf2/IReceiveConfigurator.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/9bfaffa0b1f74d747e3cc57be4eb68d97b1de3e77102b56d9cb0347e62bd92/MessageTopology.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bc8de6b688087b0b84fa4f16addecf38ef9da647764e3282e1f0c577b3e1d6/SendContext.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/bd87fdcf179a12a446df5bbda89d9a3ebb113f3234816db2d611c6dbdc59729/ProducesResponseTypeAttribute.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/e06ae1c2c188abb8b8a5b1f2fda73f4d9f2148ba7070b9bee3750fe214e4264/MarkupString.cs" root0="FORCE_HIGHLIGHTING" />
@@ -85,36 +111,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.Bazor.Monitor.executor": "Debug",
-    ".NET Launch Settings Profile.Blazor.Api: https.executor": "Debug",
-    ".NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor": "Debug",
-    ".NET Launch Settings Profile.Blazor.UI: https.executor": "Debug",
-    "Docker.Blazor.Monitor/Dockerfile.executor": "Run",
-    "Docker.Blazor.UI/Dockerfile.executor": "Run",
-    "Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor": "Run",
-    "Docker.docker-compose.yml.sqlserver: Compose Deployment.executor": "Debug",
-    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
+    &quot;.NET Launch Settings Profile.Blazor.Api: https.executor&quot;: &quot;Debug&quot;,
+    &quot;.NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
+    &quot;.NET Launch Settings Profile.Blazor.UI: https.executor&quot;: &quot;Debug&quot;,
+    &quot;Docker.Blazor.Api/Dockerfile.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.Blazor.Monitor/Dockerfile.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.Blazor.UI/Dockerfile.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Docker.docker-compose.yml.sqlserver: Compose Deployment.executor&quot;: &quot;Debug&quot;,
+    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "C#"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;C#&quot;
     ]
   }
-}]]></component>
-  <component name="RunManager" selected="Docker.Blazor.Monitor/Dockerfile">
+}</component>
+  <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
     <configuration name="Bazor.Monitor" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Bazor.Monitor/Bazor.Monitor.csproj" />
       <option name="LAUNCH_PROFILE_TFM" value="net9.0" />
@@ -430,7 +457,8 @@
       <workItem from="1741857542756" duration="7265000" />
       <workItem from="1741865010012" duration="771000" />
       <workItem from="1741941540339" duration="2532000" />
-      <workItem from="1741946404971" duration="5348000" />
+      <workItem from="1741946404971" duration="6340000" />
+      <workItem from="1742031203917" duration="3252000" />
     </task>
     <task id="LOCAL-00001" summary="added Rider IDE Multi Project Debug Config">
       <option name="closed" value="true" />
@@ -568,7 +596,23 @@
       <option name="project" value="LOCAL" />
       <updated>1741949356408</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="+ updated helm chart to pull all images from docker hub and added a 1st packed chart to register in helm artifacts hub">
+      <option name="closed" value="true" />
+      <created>1741952754849</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1741952754849</updated>
+    </task>
+    <task id="LOCAL-00019" summary="+ packed helm chart">
+      <option name="closed" value="true" />
+      <created>1741952787748</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1741952787748</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -606,7 +650,9 @@
     <MESSAGE value="+ added blazor monitor to helm chart" />
     <MESSAGE value="+ added some PoC sample of a Topic based Exchange" />
     <MESSAGE value="+ added some exploration on exchanges, topics and queues" />
-    <option name="LAST_COMMIT_MESSAGE" value="+ added some exploration on exchanges, topics and queues" />
+    <MESSAGE value="+ updated helm chart to pull all images from docker hub and added a 1st packed chart to register in helm artifacts hub" />
+    <MESSAGE value="+ packed helm chart" />
+    <option name="LAST_COMMIT_MESSAGE" value="+ packed helm chart" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

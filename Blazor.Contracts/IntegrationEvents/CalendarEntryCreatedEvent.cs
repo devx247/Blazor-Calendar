@@ -1,3 +1,9 @@
+using MassTransit;
+
 namespace Blazor.Contracts.IntegrationEvents;
 
-public sealed record CalendarEntryCreatedEvent(int Id);
+[EntityName(Exchanges.CalendarEntryCreateFanoutExchange)]
+public sealed record CalendarEntryCreatedEvent(int Id): CorrelatedBy<Guid>
+{
+    public Guid CorrelationId { get; }
+}
