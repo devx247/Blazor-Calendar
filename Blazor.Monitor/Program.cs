@@ -2,6 +2,7 @@ using Bazor.Monitor;
 using Blazor.Contracts.IntegrationEvents;
 using Blazor.Monitor.IntegrationEvents;
 using MassTransit;
+using MassTransit.Metadata;
 using RabbitMQ.Client;
 
 var builder = Host.CreateApplicationBuilder(args);
@@ -14,19 +15,7 @@ builder.Services.AddMassTransit(busConfigurator =>
 
     busConfigurator.UsingRabbitMq((context, cfg) =>
     {
-#if RELEASE // use-case: docker image running in k8s cluster
-            var rabbitmqHostname = "rabbitmq";
-#endif
-
-#if DEBUG // use-case: application running locally 
-        var rabbitmqHostname = "localhost";
-#endif
-
-#if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
-        var rabbitmqHostname = "localhost";
-#endif
-
-        cfg.Host(rabbitmqHostname, "/", h =>
+        cfg.Host(HostMetadataCache.IsRunningInContainer ? "rabbitmq" : "localhost", "/", h =>
         {
             h.Username("guest");
             h.Password("guest");
@@ -52,6 +41,14 @@ builder.Services.AddMassTransit(busConfigurator =>
 
     busConfigurator.AddConsumer<CalendarEntryGetAllConsumerMonitor>();
 });
+
+builder.Services.AddOptions<MassTransitHostOptions>()
+    .Configure(options =>
+    {
+        options.WaitUntilStarted = true;
+        options.StartTimeout = TimeSpan.FromSeconds(30);
+        options.StopTimeout = TimeSpan.FromSeconds(60);
+    });
 
 #endregion
 

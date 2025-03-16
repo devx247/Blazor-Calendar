@@ -21,11 +21,8 @@
     <list default="true" id="02d00bbe-3975-4a88-9d52-45e98188b0ca" name="Changes" comment="+ packed helm chart">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BlazorCalendar/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Blazor.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/Blazor.Contracts.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/Blazor.Contracts.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryCreatedEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryCreatedEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryGetAllEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryGetAllEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryTopicEvent.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/CalendarEntryTopicEvent.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Contracts/IntegrationEvents/Exchanges.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.Monitor/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Blazor.UI/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Blazor.UI/Program.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,26 +43,6 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///AIAssistantSnippet." root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Dummy.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/2b3cf01714fd98ff7f12316ce766442f76ff6a46a8ffb780ec8550953d47b94c/ComponentBase.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/71d1ed3c8b415869f7243ab3f241b707029e768647d1e2161adb67410746e/IPublishEndpoint.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/75d9d8574a178b835a0139565e255b650614623b8c4fe80c764a2e0aaccba4/ReferenceType.cs" root0="SKIP_HIGHLIGHTING" />
@@ -111,36 +88,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;.NET Launch Settings Profile.Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.Api: https.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor&quot;: &quot;Debug&quot;,
-    &quot;.NET Launch Settings Profile.Blazor.UI: https.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.Blazor.Api/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.Blazor.Monitor/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.Blazor.UI/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.docker-compose.yml.sqlserver: Compose Deployment.executor&quot;: &quot;Debug&quot;,
-    &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.smartKeys_rider&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    ".NET Launch Settings Profile.Bazor.Monitor.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.Api: https.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.Monitor: Bazor.Monitor.executor": "Debug",
+    ".NET Launch Settings Profile.Blazor.UI: https.executor": "Debug",
+    "Docker.Blazor.Api/Dockerfile.executor": "Run",
+    "Docker.Blazor.Monitor/Dockerfile.executor": "Run",
+    "Docker.Blazor.UI/Dockerfile.executor": "Run",
+    "Docker.docker-compose.yml.rabbitmq: Compose Deployment.executor": "Run",
+    "Docker.docker-compose.yml.sqlserver: Compose Deployment.executor": "Debug",
+    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "editor.preferences.smartKeys_rider",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
-      &quot;C#&quot;
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "C#"
     ]
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Multi-Launch.Debugging with Docker DB">
     <configuration name="Bazor.Monitor" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Bazor.Monitor/Bazor.Monitor.csproj" />

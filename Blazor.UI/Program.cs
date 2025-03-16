@@ -12,6 +12,7 @@ using Blazor.UI.Components;
 using Blazor.UI.IntegrationEvents;
 using Blazor.UI.State;
 using MassTransit;
+using MassTransit.Metadata;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -129,18 +130,7 @@ try
 
         busConfigurator.UsingRabbitMq((context, configurator) =>
         {
-#if RELEASE // use-case: docker image running in k8s cluster
-            var rabbitmqHostname = "rabbitmq";
-#endif
-
-#if DEBUG // use-case: application running locally 
-            var rabbitmqHostname = "localhost";
-#endif
-
-#if DEBUG_DOCKER // use-case: infrastructure running locally with docker-compose
-            var rabbitmqHostname = "localhost";
-#endif
-            configurator.Host(rabbitmqHostname, "/", h =>
+            configurator.Host(HostMetadataCache.IsRunningInContainer ? "rabbitmq" : "localhost", "/", h =>
             {
                 h.Username("guest");
                 h.Password("guest");
@@ -169,13 +159,23 @@ try
                     s.ExchangeType = ExchangeType.Topic;
                 });
             });
+
             #endregion
+
             configurator.ConfigureEndpoints(context);
         });
 
         busConfigurator.AddConsumer<CalendarEntryGetAllConsumer>();
         busConfigurator.AddConsumer<CalendarEntryCreatedConsumer>();
     });
+
+    builder.Services.AddOptions<MassTransitHostOptions>()
+        .Configure(options =>
+        {
+            options.WaitUntilStarted = true;
+            options.StartTimeout = TimeSpan.FromSeconds(30);
+            options.StopTimeout = TimeSpan.FromSeconds(60);
+        });
 
     #endregion
 
